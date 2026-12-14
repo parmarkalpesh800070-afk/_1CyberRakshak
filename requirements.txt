@@ -1,0 +1,38 @@
+# Cyber Rakshak — Python Security Engine Requirements
+# =====================================================
+# The security engine (services/security/security_engine.py) uses
+# ONLY Python 3 standard library modules. No third-party packages
+# are required. This file documents the minimum Python version.
+#
+# Required Python version: >= 3.8
+#
+# Standard library modules used:
+#   - sys          (argument parsing, exit codes)
+#   - json         (structured I/O with Node.js)
+#   - socket       (TCP port scanning)
+#   - hashlib      (MD5, SHA-1, SHA-256, SHA-512 digests)
+#   - urllib.parse (URL parsing, query string extraction)
+#   - re           (regex pattern matching for URL analysis)
+#   - os           (file existence check for hash mode)
+#   - math         (Shannon entropy calculation)
+#   - datetime     (ISO-8601 timestamps)
+#
+# ── To verify your Python version ─────────────────────────────────────────
+#   python --version
+#   python3 --version
+#
+# ── To run the engine standalone (no install required) ────────────────────
+#   python services/security/security_engine.py '{"action":"check_hash","input":"hello world"}'
+#   python services/security/security_engine.py '{"action":"analyze_url","url":"https://google.com"}'
+#   python services/security/security_engine.py '{"action":"scan_ports","host":"scanme.nmap.org"}'
+#
+# If in the future you extend the engine with optional third-party
+# libraries (e.g., requests, dnspython, python-whois), add them below:
+#
+# requests>=2.31.0
+# dnspython>=2.4.2
+# python-whois>=0.9.4
+
+# Academic Documentation Generator (PDF):
+reportlab>=4.0.0
+pillow>=9.0.0

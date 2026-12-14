@@ -1,0 +1,2303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Immediate Authentication Guard -->
+    <script>
+        if (!localStorage.getItem('cyberrakshak_token')) {
+            window.location.href = '/login';
+        }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberRakshak – AI Powered Digital Scam Prevention & Cyber Safety Platform</title>
+
+    <!-- PWA Web App Manifest & Mobile Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#07090e">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CyberRakshak">
+    <link rel="icon" type="image/svg+xml" href="icons/icon-192.svg">
+    <link rel="apple-touch-icon" href="icons/icon-192.svg">
+
+    <!-- Google Fonts (Aligned with Login Interface) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Teko:wght@600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css?v=15">
+</head>
+
+<body class="cyber-theme">
+    <!-- Ambient Cyan Glow Background (Matches Login Interface) -->
+    <div class="ambient-glow ambient-glow-top"></div>
+    <div class="ambient-glow ambient-glow-bottom"></div>
+    <!-- Floating Glassmorphism Navbar (Matches Reference Image) -->
+    <header class="navbar-floating-wrap">
+        <nav class="navbar-floating">
+            <!-- Brand Logo -->
+            <a href="#" class="brand-logo-ref" title="CyberRakshak Home">
+                <div class="brand-shield-badge">
+                    <i data-lucide="shield" class="shield-outer-svg"></i>
+                    <i data-lucide="lock" class="shield-lock-svg"></i>
+                </div>
+                <div class="brand-text-col">
+                    <div class="brand-title">Cyber<span class="brand-accent">Rakshak</span></div>
+                    <div class="brand-sub">Scan • Secure • Stay Safe</div>
+                </div>
+            </a>
+
+            <!-- Navigation Links with Dropdowns -->
+            <div class="nav-links-cluster" id="navLinksCluster">
+                <a href="#" class="nav-pill-btn active"><i data-lucide="home"></i> Home</a>
+
+                <!-- Dropdown: AI Threat Scanners -->
+                <div class="nav-dropdown-item">
+                    <button type="button" class="nav-link-btn" aria-haspopup="true">
+                        <i data-lucide="shield-alert"></i> AI Threat Scanners <i data-lucide="chevron-down"
+                            class="dropdown-chevron"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="#tab-url" class="dropdown-link" onclick="switchScannerTab('tab-url')"><i
+                                data-lucide="globe"></i> Website &amp; URL Scanner</a>
+                        <a href="#tab-message" class="dropdown-link" onclick="switchScannerTab('tab-message')"><i
+                                data-lucide="message-square-warning"></i> SMS &amp; Email Scam Analyzer</a>
+                        <a href="#tab-upi" class="dropdown-link" onclick="switchScannerTab('tab-upi')"><i
+                                data-lucide="qr-code"></i> UPI &amp; Screenshot Verifier</a>
+                        <a href="#tab-phone" class="dropdown-link" onclick="switchScannerTab('tab-phone')"><i
+                                data-lucide="phone-call"></i> Scam Caller &amp; Phone Lookup</a>
+                        <a href="#tab-investment-group" class="dropdown-link"
+                            onclick="switchScannerTab('tab-investment-group')"><i data-lucide="trending-down"></i> Fake
+                            Trading &amp; APK Verifier</a>
+                        <a href="#tab-usb" class="dropdown-link" onclick="switchScannerTab('tab-usb')"><i
+                                data-lucide="hard-drive"></i> USB / Pendrive Threat Shield</a>
+                        <a href="#tab-breach" class="dropdown-link" onclick="switchScannerTab('tab-breach')"><i
+                                data-lucide="database"></i> "Have I Been Hacked?" Breach Checker</a>
+                        <a href="#tab-voice" class="dropdown-link" onclick="switchScannerTab('tab-voice')"><i
+                                data-lucide="mic"></i> Voice Deepfake Detector</a>
+                    </div>
+                </div>
+
+                <!-- Dropdown: 1-Click Tools -->
+                <div class="nav-dropdown-item">
+                    <button type="button" class="nav-link-btn" aria-haspopup="true">
+                        <i data-lucide="wrench"></i> 1-Click Tools <i data-lucide="chevron-down"
+                            class="dropdown-chevron"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="#bank-hotlines" class="dropdown-link"><i data-lucide="shield-off"></i> 1-Click Bank
+                            Account Lock</a>
+                        <a href="#bankLockModal" class="dropdown-link" id="navOpenBankModalLink"><i
+                                data-lucide="lock"></i> Quick Bank Freeze Modal</a>
+                        <a href="#sosModal" class="dropdown-link" id="navOpenSosModalLink"><i data-lucide="siren"></i>
+                            Emergency SOS (1930)</a>
+                        <a href="#bank-hotlines" class="dropdown-link"><i data-lucide="credit-card"></i> Card Block
+                            Helplines</a>
+                    </div>
+                </div>
+
+                <!-- Dropdown: Cyber Learning -->
+                <div class="nav-dropdown-item">
+                    <button type="button" class="nav-link-btn" aria-haspopup="true">
+                        <i data-lucide="graduation-cap"></i> Cyber Learning <i data-lucide="chevron-down"
+                            class="dropdown-chevron"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="#micro-learning" class="dropdown-link" onclick="MicroLearningEngine.openModule(1)"><i
+                                data-lucide="play-circle"></i> 1. Spotting Phishing Links</a>
+                        <a href="#micro-learning" class="dropdown-link" onclick="MicroLearningEngine.openModule(2)"><i
+                                data-lucide="shield-check"></i> 2. Securing WhatsApp with 2FA</a>
+                        <a href="#micro-learning" class="dropdown-link" onclick="MicroLearningEngine.openModule(3)"><i
+                                data-lucide="indian-rupee"></i> 3. UPI PIN Safety Rules</a>
+                        <a href="#micro-learning" class="dropdown-link" onclick="MicroLearningEngine.openModule(4)"><i
+                                data-lucide="smartphone"></i> 4. Detecting Malicious APKs</a>
+                        <a href="#micro-learning" class="dropdown-link" onclick="MicroLearningEngine.openModule(5)"><i
+                                data-lucide="phone-off"></i> 5. Digital Arrest Protocol</a>
+                    </div>
+                </div>
+
+                <!-- Dropdown: Report Incident -->
+                <div class="nav-dropdown-item">
+                    <button type="button" class="nav-link-btn" aria-haspopup="true">
+                        <i data-lucide="file-warning"></i> Report Incident <i data-lucide="chevron-down"
+                            class="dropdown-chevron"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="#reporting" class="dropdown-link"><i data-lucide="edit-3"></i> Guided Incident
+                            Wizard</a>
+                        <a href="#reporting" class="dropdown-link" onclick="goToWizardStep(3)"><i
+                                data-lucide="shield-check"></i> AES-256 Evidence Vault</a>
+                        <a href="#reporting" class="dropdown-link" onclick="goToWizardStep(4)"><i
+                                data-lucide="file-check-2"></i> Official Police FIR Generator</a>
+                        <a href="https://cybercrime.gov.in" target="_blank" rel="noopener" class="dropdown-link"><i
+                                data-lucide="external-link"></i> National Cyber Crime Portal (1930)</a>
+                    </div>
+                </div>
+
+                <!-- Dropdown: Citizen Portal -->
+                <div class="nav-dropdown-item">
+                    <button type="button" class="nav-link-btn" aria-haspopup="true">
+                        <i data-lucide="users"></i> Citizen Portal <i data-lucide="chevron-down"
+                            class="dropdown-chevron"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="#community-network" class="dropdown-link"><i data-lucide="file-clock"></i> My Reported
+                            Cases</a>
+                        <a href="#community-network" class="dropdown-link"><i data-lucide="activity"></i> Track
+                            Resolution Status</a>
+                    </div>
+                </div>
+
+                <!-- Dropdown: Cyber Safety IQ -->
+                <div class="nav-dropdown-item">
+                    <button type="button" class="nav-link-btn" aria-haspopup="true">
+                        <i data-lucide="shield-check"></i> Cyber Safety IQ <i data-lucide="chevron-down"
+                            class="dropdown-chevron"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="#cyber-iq" class="dropdown-link"><i data-lucide="brain"></i> Take Safety IQ Quiz</a>
+                        <a href="#cyber-iq" class="dropdown-link"><i data-lucide="award"></i> Earn Defender
+                            Certificate</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu">
+                <i data-lucide="menu"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Helpline & Indian Flag Banner with Notification & Account Control Cluster -->
+    <div class="helpline-flag-bar">
+        <div class="container helpline-flag-flex">
+            <!-- Left: National Helpline Chip -->
+            <div class="helpline-chip" id="openSosModalBtn" role="button" tabindex="0"
+                title="Click to Call 1930 or Open Emergency SOS">
+                <div class="helpline-phone-icon">
+                    <i data-lucide="phone"></i>
+                </div>
+                <div class="helpline-text-group">
+                    <span class="helpline-title">National Cyber Crime Helpline:</span>
+                    <span class="helpline-number-badge">1930</span>
+                    <span class="helpline-sub">(24x7 Free Service India)</span>
+                </div>
+            </div>
+
+            <!-- Right: Control Cluster (System Status, Notification & Account) at Left Side of Indian Flag -->
+            <div class="helpline-right-cluster">
+                <!-- System Status Pill -->
+                <div class="system-status-pill" id="liveDbStatusBadge" title="AI Threat Database Engine Active">
+                    <span class="status-pulse-dot"></span>
+                    <span id="liveDbStatus">System Online</span>
+                </div>
+
+                <!-- Notification Bell -->
+                <div class="notif-bell-wrap" id="notifBellWrap">
+                    <button type="button" class="notif-bell-btn" id="notifBellBtn"
+                        title="3 Recent Threat Notifications">
+                        <i data-lucide="bell"></i>
+                        <span class="notif-badge-bubble">3</span>
+                    </button>
+                    <div class="notif-dropdown" id="notifDropdown">
+                        <div class="notif-dropdown-header">
+                            <span>Threat Notifications</span>
+                            <span class="notif-live-tag">Live</span>
+                        </div>
+                        <div class="notif-dropdown-body">
+                            <div class="notif-item danger">
+                                <i data-lucide="alert-octagon"></i>
+                                <div>
+                                    <div class="notif-item-title">Suspicious Website Blocked</div>
+                                    <div class="notif-item-time">2 min ago</div>
+                                </div>
+                            </div>
+                            <div class="notif-item warning">
+                                <i data-lucide="link"></i>
+                                <div>
+                                    <div class="notif-item-title">Fake UPI Link Detected</div>
+                                    <div class="notif-item-time">5 min ago</div>
+                                </div>
+                            </div>
+                            <div class="notif-item info">
+                                <i data-lucide="shield-check"></i>
+                                <div>
+                                    <div class="notif-item-title">Phishing Attempt Stopped</div>
+                                    <div class="notif-item-time">7 min ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top User Greeting Chip ("HELLO <username>") -->
+                <div class="top-user-greeting-chip" id="topUserGreetingChip" title="Click to switch greeting emoji">
+                    <span class="greeting-emoji" id="topGreetingEmoji" aria-hidden="true">👋</span>
+                    <span>HELLO, <strong id="headerUsernameDisplay">Citizen</strong></span>
+                    <span aria-hidden="true">✨</span>
+                </div>
+
+                <!-- User Profile Avatar Circle with Dynamic Initial (e.g. K) -->
+                <div class="user-profile-avatar-wrap" id="userProfileWrap">
+                    <button type="button" class="user-avatar-circle" id="userAvatarCircle"
+                        title="Account &amp; Preferences">
+                        <span id="userAvatarLetter">K</span>
+                    </button>
+                    <div class="user-profile-dropdown" id="userProfileDropdown">
+                        <div class="profile-dropdown-user">
+                            <div class="profile-name">👋 HELLO, <span id="topUsernameDisplay">Kalpesh</span> ✨</div>
+                            <div class="profile-role"><i data-lucide="shield-check"></i> Verified Citizen</div>
+                        </div>
+                        <div class="profile-dropdown-divider"></div>
+                        <div class="profile-dropdown-item">
+                            <label><i data-lucide="globe"></i> Language</label>
+                            <div class="lang-select-wrapper">
+                                <select class="lang-selector-select" id="langSelectorSelect" title="Select Language">
+                                    <option value="en">🌐 English</option>
+                                    <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
+                                    <option value="gu">🇮🇳 ગુજરાતી (Gujarati)</option>
+                                    <option value="mr">🇮🇳 मराठी (Marathi)</option>
+                                    <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
+                                    <option value="te">🇮🇳 తెలుగు (Telugu)</option>
+                                    <option value="bn">🇮🇳 বাংলা (Bengali)</option>
+                                    <option value="kn">🇮🇳 ಕನ್ನಡ (Kannada)</option>
+                                    <option value="ml">🇮🇳 മലയാളം (Malayalam)</option>
+                                    <option value="pa">🇮🇳 ਪੰਜਾਬੀ (Punjabi)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="profile-dropdown-item">
+                            <button class="sound-toggle-btn" id="soundToggleBtn" title="Toggle Audio Alerts">
+                                <i data-lucide="volume-2" id="soundIcon"></i>
+                                <span>Audio Alerts</span>
+                            </button>
+                        </div>
+                        <div class="profile-dropdown-divider"></div>
+                        <button class="profile-logout-btn" id="logoutBtn" title="Logout Session">
+                            <i data-lucide="log-out"></i> Logout
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Indian Tiranga Flag Badge -->
+                <div class="indian-flag-badge" title="National Initiative for Citizen Digital Safety">
+                    <div class="tiranga-flag">
+                        <span class="saffron"></span>
+                        <span class="white"><span class="chakra"></span></span>
+                        <span class="green"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flagship 2-Column Hero Section (Matches Reference Image) -->
+    <section class="hero-flagship-section">
+        <div class="container hero-flagship-grid">
+            <!-- Left Column: Greeting, Headline, Description & CTAs -->
+            <div class="hero-flagship-left">
+                <div class="hero-welcome-badge" id="heroWelcomeBadge">
+                    <button type="button" class="welcome-hand-btn" id="userGreetingEmojiBtn"
+                        title="Click to switch greeting emoji" aria-label="Switch greeting emoji">
+                        <span class="welcome-hand" id="heroGreetingEmoji">👋</span>
+                    </button>
+                    <span>HELLO, <strong id="heroUsernameDisplay">Citizen</strong> <span
+                            aria-hidden="true">✨</span></span>
+                </div>
+                <h1 class="hero-main-title">
+                    Detect &amp; Neutralize<br>
+                    <span class="gradient-text-scams">Digital Scams</span>
+                </h1>
+                <p class="hero-main-desc">
+                    Deep scanning for suspicious websites, fake UPI screenshots, fraudulent SMS alerts and scam callers
+                    — your digital safety our priority.
+                </p>
+                <div class="hero-cta-row">
+                    <button type="button" class="btn btn-hero-start" id="heroStartScanBtn">
+                        <i data-lucide="rocket"></i> Start Scan <i data-lucide="arrow-right"></i>
+                    </button>
+                    <button type="button" class="btn btn-hero-demo" id="heroWatchDemoBtn">
+                        <i data-lucide="play-circle"></i> Watch Demo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column: 3D Cybersecurity Shield on Illuminated Pedestal -->
+            <div class="hero-flagship-right">
+                <div class="shield-pedestal-scene">
+                    <!-- Skyline & Monument Silhouette Backdrop -->
+                    <div class="skyline-monuments-backdrop"></div>
+                    <!-- Ambient Glow Flare -->
+                    <div class="shield-ambient-flare"></div>
+                    <!-- Orbiting Holographic Rings -->
+                    <div class="orbit-ring-3d orbit-ring-1"></div>
+                    <div class="orbit-ring-3d orbit-ring-2"></div>
+                    <!-- 3D Translucent Cybersecurity Shield with Padlock -->
+                    <div class="futuristic-3d-shield">
+                        <svg class="shield-svg" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="shieldRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#00E5FF" />
+                                    <stop offset="40%" stop-color="#168BFF" />
+                                    <stop offset="100%" stop-color="#A855F7" />
+                                </linearGradient>
+                                <linearGradient id="shieldFacetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#081A38" stop-opacity="0.95" />
+                                    <stop offset="50%" stop-color="#0D2C59" stop-opacity="0.85" />
+                                    <stop offset="100%" stop-color="#241042" stop-opacity="0.95" />
+                                </linearGradient>
+                                <linearGradient id="lockNeonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#00E5FF" />
+                                    <stop offset="100%" stop-color="#168BFF" />
+                                </linearGradient>
+                                <filter id="cyanNeonGlow" x="-20%" y="-20%" width="140%" height="140%">
+                                    <feGaussianBlur stdDeviation="8" result="blur" />
+                                    <feMerge>
+                                        <feMergeNode in="blur" />
+                                        <feMergeNode in="SourceGraphic" />
+                                    </feMerge>
+                                </filter>
+                            </defs>
+                            <!-- Shield Outer Glow Rim -->
+                            <path d="M100 12 L178 46 C178 126 148 188 100 226 C52 188 22 126 22 46 Z"
+                                stroke="url(#shieldRimGrad)" stroke-width="6" fill="url(#shieldFacetGrad)"
+                                filter="url(#cyanNeonGlow)" />
+                            <!-- Shield Inner Border -->
+                            <path d="M100 24 L164 52 C164 120 138 174 100 208 C62 174 36 120 36 52 Z"
+                                stroke="rgba(0, 229, 255, 0.4)" stroke-width="2" fill="none" />
+                            <!-- Center Glowing Padlock Icon -->
+                            <!-- Shackle -->
+                            <path d="M80 110 V94 C80 83 89 74 100 74 C111 74 120 83 120 94 V110"
+                                stroke="url(#lockNeonGrad)" stroke-width="7" stroke-linecap="round" fill="none" />
+                            <!-- Body -->
+                            <rect x="70" y="108" width="60" height="46" rx="10" fill="url(#lockNeonGrad)"
+                                filter="url(#cyanNeonGlow)" />
+                            <!-- Keyhole -->
+                            <circle cx="100" cy="126" r="4.5" fill="#040A18" />
+                            <path d="M98 128 L102 128 L103 140 L97 140 Z" fill="#040A18" />
+                        </svg>
+                    </div>
+                    <!-- Illuminated Multi-Disk Pedestal -->
+                    <div class="illuminated-pedestal">
+                        <div class="pedestal-disk disk-top"></div>
+                        <div class="pedestal-disk disk-mid"></div>
+                        <div class="pedestal-disk disk-base"></div>
+                        <div class="pedestal-glow-floor"></div>
+                    </div>
+                </div>
+
+                <!-- Satyamev Jayte National Motto Emblem Tag -->
+                <div class="satyamev-jayte-tag" id="satyamevJayteTag" title="Satyamev Jayte — Truth Alone Triumphs">
+                    <span class="satyamev-tricolor-bar" aria-hidden="true"></span>
+                    <div class="satyamev-chakra-wrap" aria-hidden="true">
+                        <svg class="satyamev-chakra-svg" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.6" />
+                            <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+                            <path d="M12 2.5V21.5M2.5 12H21.5M5.28 5.28L18.72 18.72M18.72 5.28L5.28 18.72"
+                                stroke="currentColor" stroke-width="1.25" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div class="satyamev-text-stack">
+                        <span class="satyamev-main-text">Satyamev Jayte</span>
+                        <span class="satyamev-devanagari-sub">सत्यमेव जयते • TRUTH ALONE TRIUMPHS</span>
+                    </div>
+                    <span class="satyamev-flag-accent" aria-hidden="true">🇮🇳</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Six Feature Cards Row (Matches Reference Image) -->
+    <section class="feature-cards-section">
+        <div class="container">
+            <div class="feature-cards-grid">
+                <!-- Card 1: AI Threat Scanners -->
+                <a href="#scanners" class="feature-card" title="Scan Websites, URLs, SMS, UPI &amp; Calls">
+                    <div class="feature-card-icon icon-cyan">
+                        <i data-lucide="shield-alert"></i>
+                    </div>
+                    <div class="feature-card-title">AI Threat Scanners</div>
+                    <div class="feature-card-arrow">
+                        <i data-lucide="arrow-right"></i>
+                    </div>
+                </a>
+
+                <!-- Card 2: 1-Click Bank Lock & Helplines -->
+                <a href="#bank-hotlines" class="feature-card" id="featBankLockCard"
+                    title="Freeze Bank Accounts, Cards &amp; UPI VPAs">
+                    <div class="feature-card-icon icon-amber">
+                        <i data-lucide="zap"></i>
+                    </div>
+                    <div class="feature-card-title">1-Click Bank Lock &amp; Helplines</div>
+                    <div class="feature-card-arrow">
+                        <i data-lucide="arrow-right"></i>
+                    </div>
+                </a>
+
+                <!-- Card 3: Micro-Learning Academy -->
+                <a href="#micro-learning" class="feature-card" title="Learn Interactive Cybersecurity Modules">
+                    <div class="feature-card-icon icon-blue">
+                        <i data-lucide="graduation-cap"></i>
+                    </div>
+                    <div class="feature-card-title">Micro-Learning Academy</div>
+                    <div class="feature-card-arrow">
+                        <i data-lucide="arrow-right"></i>
+                    </div>
+                </a>
+
+                <!-- Card 4: Report Incident -->
+                <a href="#reporting" class="feature-card" title="Guided Victim Reporting &amp; AES-256 Vault">
+                    <div class="feature-card-icon icon-cyan">
+                        <i data-lucide="file-warning"></i>
+                    </div>
+                    <div class="feature-card-title">Report Incident</div>
+                    <div class="feature-card-arrow">
+                        <i data-lucide="arrow-right"></i>
+                    </div>
+                </a>
+
+                <!-- Card 5: Citizen Portal -->
+                <a href="#community-network" class="feature-card" title="Track Reported Cases &amp; Resolution">
+                    <div class="feature-card-icon icon-purple">
+                        <i data-lucide="users"></i>
+                    </div>
+                    <div class="feature-card-title">Citizen Portal</div>
+                    <div class="feature-card-arrow">
+                        <i data-lucide="arrow-right"></i>
+                    </div>
+                </a>
+
+                <!-- Card 6: Cyber Safety IQ -->
+                <a href="#cyber-iq" class="feature-card" title="Test Your Skills &amp; Earn Certificate">
+                    <div class="feature-card-icon icon-green">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+                    <div class="feature-card-title">Cyber Safety IQ</div>
+                    <div class="feature-card-arrow">
+                        <i data-lucide="arrow-right"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Three Main Dashboard Panels (Matches Reference Image) -->
+    <section class="dashboard-panels-section">
+        <div class="container">
+            <div class="dashboard-panels-grid">
+                <!-- PANEL 1: LIVE THREAT ALERTS -->
+                <div class="dash-panel panel-threat-alerts">
+                    <div class="dash-panel-header">
+                        <div class="panel-header-left">
+                            <i data-lucide="alert-triangle" class="header-icon-danger"></i>
+                            <h3>Live Threat Alerts</h3>
+                        </div>
+                        <span class="live-status-pill"><span class="pulse-dot-red"></span> Live</span>
+                    </div>
+
+                    <div class="threat-alert-rows" id="heroThreatAlertRows">
+                        <div class="threat-row-item">
+                            <div class="threat-row-icon icon-red"><i data-lucide="cog"></i></div>
+                            <div class="threat-row-name">Suspicious Website Blocked</div>
+                            <div class="threat-row-time">2 min ago</div>
+                        </div>
+                        <div class="threat-row-item">
+                            <div class="threat-row-icon icon-blue"><i data-lucide="link-2"></i></div>
+                            <div class="threat-row-name">Fake UPI Link Detected</div>
+                            <div class="threat-row-time">5 min ago</div>
+                        </div>
+                        <div class="threat-row-item">
+                            <div class="threat-row-icon icon-purple"><i data-lucide="zap"></i></div>
+                            <div class="threat-row-name">Phishing Attempt Stopped</div>
+                            <div class="threat-row-time">7 min ago</div>
+                        </div>
+                    </div>
+
+                    <div class="dash-panel-footer">
+                        <a href="#threat-feed" class="panel-action-link">View All Alerts <i
+                                data-lucide="arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- PANEL 2: LIVE CYBER DEFENSE RADAR -->
+                <div class="dash-panel panel-defense-radar">
+                    <div class="dash-panel-header">
+                        <div class="panel-header-left">
+                            <i data-lucide="crosshair" class="header-icon-cyan"></i>
+                            <h3>Live Cyber Defense Radar</h3>
+                        </div>
+                        <span class="live-status-pill status-active"><span class="pulse-dot-green"></span> <span
+                                id="radarSystemStatus">System Active</span></span>
+                    </div>
+
+                    <div class="radar-viewport-wrap">
+                        <div class="radar-display">
+                            <!-- World Map Silhouette Background -->
+                            <div class="radar-world-map"></div>
+                            <!-- Sweep & Concentric Circles -->
+                            <div class="radar-sweep"></div>
+                            <div class="radar-circle c1"></div>
+                            <div class="radar-circle c2"></div>
+                            <div class="radar-circle c3"></div>
+                            <div class="radar-crosshair-h"></div>
+                            <div class="radar-crosshair-v"></div>
+                            <!-- Animated Target Blips -->
+                            <div class="blip b1" title="Threat Neutralized: Phishing Link"></div>
+                            <div class="blip b2" title="Flagged: Fake Bank SMS"></div>
+                            <div class="blip b3" title="Warning: Suspicious UPI handle"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL 3: WELCOME TO CYBERRAKSHAK -->
+                <div class="dash-panel panel-welcome-security">
+                    <div class="panel-welcome-content">
+                        <div class="welcome-header-group">
+                            <div class="welcome-icon-shield">
+                                <i data-lucide="shield-check"></i>
+                            </div>
+                            <div class="welcome-title-group">
+                                <h3>👋 HELLO, <span id="panelUsernameDisplay">Citizen</span>!</h3>
+                                <p class="welcome-sub-txt">Welcome to CyberRakshak — your data is always protected with
+                                    us. 🔒✨</p>
+                            </div>
+                        </div>
+
+                        <div class="safe-secure-capsule">
+                            <i data-lucide="lock" class="capsule-lock-icon"></i>
+                            <span>100% Safe &amp; Secure</span>
+                        </div>
+
+                        <div class="panel-welcome-footer">
+                            <button type="button" class="btn btn-panel-learn" id="welcomeLearnMoreBtn">
+                                Learn More <i data-lucide="arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stylized Neon India Map with Padlock -->
+                    <div class="india-map-container">
+                        <svg class="india-map-svg" viewBox="0 0 160 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Stylized India outline path with glowing cyan border -->
+                            <path
+                                d="M72 10 L84 10 L94 22 L110 32 L118 48 L110 65 L132 78 L148 95 L134 110 L120 108 L110 118 L95 145 L82 175 L76 192 L72 175 L62 145 L48 118 L32 98 L24 80 L36 60 L50 48 L65 30 Z"
+                                stroke="#00E5FF" stroke-width="2.5" fill="rgba(0, 229, 255, 0.08)"
+                                filter="drop-shadow(0 0 12px rgba(0, 229, 255, 0.5))" />
+                            <!-- Internal Circuit Lines -->
+                            <path d="M72 50 L95 75 L80 110 M60 90 L100 90" stroke="rgba(0, 229, 255, 0.3)"
+                                stroke-width="1.2" stroke-dasharray="3 3" />
+                            <!-- Center Shield Padlock Badge -->
+                            <circle cx="82" cy="98" r="16" fill="#081832" stroke="#00E5FF" stroke-width="2" />
+                            <path d="M78 94 V90 C78 87 80 85 82 85 C84 85 86 87 86 90 V94" stroke="#00E5FF"
+                                stroke-width="1.8" stroke-linecap="round" fill="none" />
+                            <rect x="75" y="93" width="14" height="11" rx="2.5" fill="#00E5FF" />
+                            <circle cx="82" cy="98.5" r="1.5" fill="#040A18" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hidden Backwards-Compatibility Storage for Analytics / Scans Count / Modal Triggers -->
+    <div class="hidden" aria-hidden="true">
+        <span id="scansCount">142,890+</span>
+        <button id="openBankLockModalBtn" type="button"></button>
+        <button id="quickReportBtn" type="button"></button>
+        <button id="usbSelectFolderBtn" type="button"></button>
+        <div class="scam-ticker-wrap">
+            <div id="tickerTrack"></div>
+        </div>
+    </div>
+
+    <!-- Main Scanner Workspace Section -->
+    <section class="scanner-section" id="scanners">
+        <div class="container">
+            <div class="section-title-wrap text-center">
+                <div class="mb-2"><span class="badge-safe-tag"><i data-lucide="shield-check"></i> 100% SAFE - ZERO DATA
+                        RETENTION</span></div>
+                <h2 class="section-title" data-i18n="scannerTitle">Multi-Vector AI Threat Inspector</h2>
+                <p class="section-subtitle" data-i18n="scannerSub">Select a scanner tab below to analyze URLs, messages,
+                    screenshots, or phone numbers</p>
+            </div>
+
+            <!-- Multi-Vector Tab Controls -->
+            <div class="scanner-tabs">
+                <button class="tab-btn active" data-tab="tab-url" data-i18n="tabUrl">
+                    <i data-lucide="globe"></i> Website & URL Scanner
+                </button>
+                <button class="tab-btn" data-tab="tab-message" data-i18n="tabMsg">
+                    <i data-lucide="message-square-warning"></i> SMS & Email Scam Analyzer
+                </button>
+                <button class="tab-btn" data-tab="tab-upi" data-i18n="tabUpi">
+                    <i data-lucide="qr-code"></i> UPI & Screenshot Verifier
+                </button>
+                <button class="tab-btn" data-tab="tab-phone" data-i18n="tabPhone">
+                    <i data-lucide="phone-call"></i> Scam Caller & Phone Lookup
+                </button>
+                <button class="tab-btn" data-tab="tab-investment-group">
+                    <i data-lucide="trending-down"></i> Fake Trading Group & APK Verifier
+                </button>
+                <button class="tab-btn" data-tab="tab-usb" data-i18n="tabUsb">
+                    <i data-lucide="hard-drive"></i> USB / Pendrive Threat Shield
+                </button>
+                <button class="tab-btn" data-tab="tab-breach" data-i18n="tabBreach">
+                    <i data-lucide="database"></i> "Have I Been Hacked?" Breach Checker
+                </button>
+                <button class="tab-btn" data-tab="tab-voice" id="voiceDeepfakeTabBtn">
+                    <svg class="voice-tab-wave-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2"/>
+                    </svg>
+                    Voice Deepfake
+                </button>
+            </div>
+
+            <!-- Scanner Box Container -->
+            <div class="scanner-card-box">
+                <!-- TAB 1: WEBSITE & URL SCANNER -->
+                <div class="tab-content active" id="tab-url">
+                    <div class="input-scanner-header">
+                        <h3><i data-lucide="link-2"></i> Strict Phishing & Malicious Website Inspector</h3>
+                        <p>Paste any URL, domain name, or IP address to perform dynamic security checks (Typosquatting,
+                            SSL verification, malicious TLDs, redirect chains, homograph attacks).</p>
+                    </div>
+
+                    <form id="urlForm" class="scanner-form">
+                        <div class="input-group-cyber">
+                            <span class="input-icon"><i data-lucide="search"></i></span>
+                            <input type="text" id="urlInput" class="cyber-input"
+                                placeholder="e.g. https://www.google.com or http://sbi-online-kyc-update.xyz/login.php"
+                                required autocomplete="off">
+                            <button type="button" class="btn-sample" id="samplePhishingUrlBtn">Paste Sample Scam
+                                URL</button>
+                            <button type="submit" class="btn btn-primary btn-scan">
+                                <i data-lucide="search"></i> STRICT DEEP SCAN
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="url-error-banner hidden" id="urlErrorBanner" role="alert"></div>
+
+                    <div class="quick-samples-pills">
+                        <span class="sample-label">Test Samples:</span>
+                        <button class="pill-btn sample-safe-url" type="button">https://www.google.com (Safe)</button>
+                        <button class="pill-btn sample-scam1" type="button">http://sbi-netbanking-verify.top/login (Scam
+                            SBI)</button>
+                        <button class="pill-btn sample-scam2"
+                            type="button">http://paytm-cashback-reward-kyc.top/paytm-update.apk (APK Download)</button>
+                        <button class="pill-btn sample-scam3" type="button">http://amazon-free-iphone15-gift.cc/claim
+                            (Lottery Phishing)</button>
+                    </div>
+                </div>
+
+                <!-- TAB 2: SMS & EMAIL ANALYZER -->
+                <div class="tab-content hidden" id="tab-message">
+                    <div class="input-scanner-header">
+                        <h3><i data-lucide="message-square"></i> Natural Language SMS & Email Scam Inspector</h3>
+                        <p>Paste suspicious text messages, WhatsApp forwards, bank alert SMS, job offers, or emails to
+                            scan for psychological manipulation and fraud indicators.</p>
+                    </div>
+
+                    <form id="messageForm" class="scanner-form">
+                        <div class="textarea-group-cyber">
+                            <textarea id="messageInput" class="cyber-textarea" rows="4"
+                                placeholder="Paste message text here... E.g., 'Dear customer your SBI account #4921 will be blocked today due to pending KYC. Click http://sbi-kyc-update.xyz to avoid suspension.'"
+                                required></textarea>
+                            <div class="textarea-actions">
+                                <button type="button" class="btn-sample" id="sampleSmsBtn">Load Sample Fraud
+                                    SMS</button>
+                                <button type="submit" class="btn btn-primary btn-scan">
+                                    <i data-lucide="brain"></i> ANALYZE INTENT & THREAT
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- TAB 3: UPI & PAYMENT SCREENSHOT VERIFIER -->
+                <div class="tab-content hidden" id="tab-upi">
+                    <div class="input-scanner-header">
+                        <h3><i data-lucide="credit-card"></i> UPI ID & Payment Screenshot Authenticator</h3>
+                        <p>Verify UPI Virtual Payment Addresses (VPA) or inspect transaction screenshots for fake
+                            Paytm/GPay/PhonePe spoof app artifacts.</p>
+                    </div>
+
+                    <div class="upi-verifier-grid">
+                        <div class="upi-text-panel">
+                            <h4><i data-lucide="at-sign"></i> UPI VPA Handle Inspection</h4>
+                            <form id="upiForm">
+                                <div class="input-group-cyber mb-3">
+                                    <input type="text" id="upiInput" class="cyber-input"
+                                        placeholder="e.g. reward-claim@ybl or scammer99@paytm" required>
+                                    <button type="submit" class="btn btn-primary"><i data-lucide="check-circle"></i>
+                                        Verify VPA</button>
+                                </div>
+                            </form>
+                            <button type="button" class="btn-sample" id="sampleUpiBtn">Try Sample Fraud UPI
+                                Handle</button>
+                        </div>
+
+                        <div class="upi-image-panel">
+                            <h4><i data-lucide="image"></i> Payment Screenshot Authenticator</h4>
+                            <div class="drop-zone-cyber" id="screenshotDropZone">
+                                <i data-lucide="upload-cloud" class="upload-icon"></i>
+                                <p>Drag & Drop transaction screenshot or use options below:</p>
+                                <span class="drop-hint">Supports PNG, JPG, WEBP. Checks font alignment, fake transaction
+                                    ID hashes, & tampered timestamps.</span>
+
+                                <div class="dual-upload-btns mt-2"
+                                    style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;">
+                                    <button type="button" class="btn btn-sm btn-outline" id="browseSingleFileBtn"><i
+                                            data-lucide="file-image"></i> Select Image File</button>
+                                    <button type="button" class="btn btn-sm btn-warning" id="selectUsbFolderBtn"><i
+                                            data-lucide="folder-open"></i> Select USB Drive / Folder</button>
+                                </div>
+
+                                <input type="file" id="screenshotInput" accept="image/*" class="file-input-hidden">
+                                <input type="file" id="screenshotFolderInput" webkitdirectory directory multiple
+                                    accept="image/*" class="file-input-hidden">
+                            </div>
+
+                            <!-- USB Drive / Folder Multi-Image Selector Strip -->
+                            <div id="usbFolderContainer" class="usb-folder-container hidden mt-3">
+                                <div class="usb-folder-header mb-2"
+                                    style="display:flex;justify-content:space-between;align-items:center;">
+                                    <span class="folder-title"
+                                        style="font-size:0.85rem;color:var(--cyber-cyan);font-weight:700;"><i
+                                            data-lucide="hard-drive"></i> Screenshots in Selected USB / Folder (<span
+                                            id="usbFileCount">0</span> Images)</span>
+                                    <button type="button" class="btn btn-sm btn-danger" id="clearFolderBtn">Clear
+                                        Folder</button>
+                                </div>
+                                <div class="folder-thumbs-grid" id="folderThumbsGrid"></div>
+                                <button type="button" class="btn btn-primary w-100 mt-2" id="scanFolderAllBtn"><i
+                                        data-lucide="scan"></i> Scan All Folder Screenshots For Fraud</button>
+                            </div>
+
+                            <!-- Single Image Preview Container -->
+                            <div id="imagePreviewContainer" class="image-preview-container hidden mt-3">
+                                <img id="uploadedPreview" src="" alt="Screenshot Preview">
+                                <div class="preview-overlay-info">
+                                    <span class="preview-filename" id="previewFilename">screenshot.png</span>
+                                    <button type="button" class="btn btn-danger btn-sm"
+                                        id="removeImageBtn">Remove</button>
+                                </div>
+                                <button type="button" class="btn btn-primary w-100 mt-2" id="analyzeScreenshotBtn"><i
+                                        data-lucide="scan"></i> Scan Screenshot For Spoof Artifacts</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: SCAM CALLER LOOKUP -->
+                <div class="tab-content hidden" id="tab-phone">
+                    <div class="input-scanner-header">
+                        <h3><i data-lucide="phone"></i> Fraud Phone Number & Telemarketer Lookup <span
+                                class="badge-safe-tag ml-2"><i data-lucide="shield-check"></i> NUMVERIFY INTEL</span>
+                        </h3>
+                        <p>Perform real-time telecom verification lookup powered by Numverify API. Validates carrier
+                            networks, line type, country location, and international format.</p>
+                    </div>
+
+                    <form id="phoneForm" class="scanner-form">
+                        <div class="input-group-cyber">
+                            <span class="input-icon"><i data-lucide="phone-call"></i></span>
+                            <input type="tel" id="phoneInput" class="cyber-input"
+                                placeholder="Enter 10-digit phone number or caller ID e.g. +91 98201 99887 or +92 301 8892341"
+                                required autocomplete="off">
+                            <button type="button" class="btn-sample" id="samplePhoneBtn">Sample Fraud Number</button>
+                            <button type="submit" class="btn btn-primary btn-scan">
+                                <i data-lucide="search"></i> DEEP SEARCH & TELECOM INTEL
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="quick-samples-pills mt-3">
+                        <span class="sample-label">Deep Intel Scenarios:</span>
+                        <button class="pill-btn sample-phone-gujarat-test" type="button">8866267070 (Airtel Gujarat
+                            Sample)</button>
+                        <button class="pill-btn sample-phone-digital-arrest" type="button">+91 98201 99887 (Digital
+                            Arrest Police)</button>
+                        <button class="pill-btn sample-phone-intl-whatsapp" type="button">+92 301 8892341 (Pakistan
+                            WhatsApp Scam)</button>
+                        <button class="pill-btn sample-phone-bank-kyc" type="button">+91 98765 43210 (Fake SBI YONO
+                            Helpline)</button>
+                        <button class="pill-btn sample-phone-electricity" type="button">+91 99321 88776 (Electricity
+                            Disconnection)</button>
+                        <button class="pill-btn sample-phone-trai-dnd" type="button">+91 14099 12345 (TRAI Spam
+                            Telemarketer)</button>
+                        <button class="pill-btn sample-phone-helpline" type="button">1930 (Official Cyber Crime
+                            Helpline)</button>
+                        <button class="pill-btn sample-phone-sbi-official" type="button">1800 1234 (Official SBI
+                            Customer Care)</button>
+                    </div>
+                </div>
+
+                <!-- TAB 5: FAKE TRADING GROUP & MALICIOUS APK VERIFIER -->
+                <div class="tab-content hidden" id="tab-investment-group">
+                    <div class="input-scanner-header">
+                        <h3><i data-lucide="trending-down"></i> WhatsApp/Telegram Stock Market Guru & Trading App
+                            Inspector <span class="badge-safe-tag ml-2"><i data-lucide="shield-check"></i> 100%
+                                SAFE</span></h3>
+                        <p>Analyze WhatsApp group links, Telegram channels, or APK trading apps to detect fraudulent
+                            stock market "Guru" networks accounting for 77% of financial cybercrime losses in India.</p>
+                    </div>
+
+                    <form id="investmentGroupForm" class="scanner-form">
+                        <div class="input-group-cyber mb-3">
+                            <span class="input-icon"><i data-lucide="users"></i></span>
+                            <input type="text" id="groupUrlInput" class="cyber-input"
+                                placeholder="Paste WhatsApp Group link (chat.whatsapp.com/...), Telegram channel (t.me/...), or APK name..."
+                                required autocomplete="off">
+                            <button type="button" class="btn-sample" id="sampleWaGroupBtn">Sample WhatsApp Guru
+                                Link</button>
+                            <button type="button" class="btn-sample" id="sampleTelegramGroupBtn">Sample Telegram IPO
+                                Pool</button>
+                            <button type="submit" class="btn btn-primary btn-scan">
+                                <i data-lucide="shield-alert"></i> VERIFY GROUP / APP
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="apk-drop-zone-wrap p-3"
+                        style="background:rgba(5,7,12,0.8);border:1px dashed rgba(0,240,255,0.3);border-radius:var(--radius-md);text-align:center;">
+                        <i data-lucide="file-warning"
+                            style="font-size:1.8rem;color:var(--warning-amber);margin-bottom:0.5rem;"></i>
+                        <h4 style="font-family:var(--font-heading);font-size:0.95rem;color:#FFF;">Inspect Staged Trading
+                            App (.APK) File</h4>
+                        <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.75rem;">Upload or drag & drop
+                            staged trading `.apk` files to perform static analysis on dangerous Android permissions, RAT
+                            Trojans, & fake SEBI branding.</p>
+                        <button type="button" class="btn btn-outline btn-sm" id="selectApkFileBtn"
+                            onclick="document.getElementById('apkFileInput').click()"><i data-lucide="upload-cloud"></i>
+                            Select APK File to Inspect</button>
+                        <input type="file" id="apkFileInput" accept=".apk" class="file-input-hidden"
+                            style="display:none;">
+                    </div>
+                </div>
+
+                <!-- TAB 6: USB DRIVE & PENDRIVE THREAT INSPECTOR -->
+                <div class="tab-content hidden" id="tab-usb">
+                    <div class="input-scanner-header">
+                        <h3><i data-lucide="hard-drive"></i> USB Drive & Pendrive Malware Inspector</h3>
+                        <p>Insert your Pendrive/USB into your laptop, then select the USB drive directory or drag & drop
+                            files/folders from the pendrive to run real-time autorun worm, Trojan, LNK shortcut virus,
+                            double-extension, & hash heuristic analysis.</p>
+                    </div>
+
+                    <div class="usb-inspector-grid">
+                        <div class="usb-upload-panel">
+                            <div class="drop-zone-cyber usb-drop-zone" id="usbDropZone">
+                                <div class="usb-pulse-icon-wrap">
+                                    <i data-lucide="hard-drive" class="usb-hero-icon"></i>
+                                    <div class="usb-pulse-ring"></div>
+                                </div>
+                                <h4>Select or Drag & Drop Pendrive Contents</h4>
+                                <p>Select your USB drive root folder (e.g. <code>E:\</code>, <code>F:\</code>, or
+                                    <code>/Volumes/USB</code>) or individual files from your pendrive to inspect.
+                                </p>
+                                <span class="drop-hint"><i data-lucide="shield-check"></i> Scans for autorun.inf, .LNK
+                                    shortcut worms, .exe/.vbs payloads, double-extensions, & ransomware
+                                    signatures.</span>
+
+                                <div class="usb-btn-group">
+                                    <label for="usbFolderInput" class="btn btn-primary btn-usb-select">
+                                        <i data-lucide="folder-search"></i> Select USB Drive / Folder
+                                    </label>
+                                    <label for="usbFileInput" class="btn btn-outline btn-usb-files">
+                                        <i data-lucide="file-plus"></i> Select Pendrive Files
+                                    </label>
+                                </div>
+                                <input type="file" id="usbFolderInput" webkitdirectory directory multiple
+                                    class="file-input-hidden">
+                                <input type="file" id="usbFileInput" multiple class="file-input-hidden">
+                            </div>
+
+                            <div class="quick-samples-pills mt-3">
+                                <span class="sample-label">Simulate USB Scans:</span>
+                                <button class="pill-btn sample-usb-safe" id="sampleUsbSafeBtn" type="button">🟢 Clean
+                                    Pendrive (Safe)</button>
+                                <button class="pill-btn sample-usb-lnk" id="sampleUsbLnkBtn" type="button">🔴 LNK Worm
+                                    USB (Critical)</button>
+                                <button class="pill-btn sample-usb-trojan" id="sampleUsbTrojanBtn" type="button">🚨
+                                    Disguised Trojan USB</button>
+                                <button class="pill-btn sample-usb-ransom" id="sampleUsbRansomBtn" type="button">⚠️
+                                    Ransomware USB</button>
+                            </div>
+                        </div>
+
+                        <div class="usb-guide-panel">
+                            <h4><i data-lucide="shield-alert"></i> Safe USB Insertion Protocol</h4>
+                            <div class="usb-steps-card">
+                                <div class="usb-step-item">
+                                    <span class="step-num">1</span>
+                                    <div>
+                                        <strong>Disable Windows AutoPlay</strong>
+                                        <p>Prevent USB malware from automatically launching when plugged in.</p>
+                                    </div>
+                                </div>
+                                <div class="usb-step-item">
+                                    <span class="step-num">2</span>
+                                    <div>
+                                        <strong>Insert Pendrive & Do NOT Double Click Files</strong>
+                                        <p>Do not open <code>.lnk</code> shortcut icons or unknown <code>.exe</code>
+                                            binaries.</p>
+                                    </div>
+                                </div>
+                                <div class="usb-step-item">
+                                    <span class="step-num">3</span>
+                                    <div>
+                                        <strong>Scan Drive with CyberRakshak</strong>
+                                        <p>Select the USB drive folder above to scan all root files & hidden autorun
+                                            scripts.</p>
+                                    </div>
+                                </div>
+                                <div class="usb-step-item">
+                                    <span class="step-num">4</span>
+                                    <div>
+                                        <strong>Clean & Restore Hidden Files</strong>
+                                        <p>Follow our 1-click CMD repair command to remove LNK shortcut viruses.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 6: "HAVE I BEEN HACKED?" DARK WEB BREACH CHECKER -->
+                <div class="tab-content hidden" id="tab-breach">
+                    <div class="input-scanner-header">
+                        <h3><i data-lucide="database"></i> "Have I Been Hacked?" Dark Web Data Breach Inspector</h3>
+                        <p>Enter your email address or username to perform instant dark web leak checks against known
+                            corporate & consumer breach repositories.</p>
+                    </div>
+
+                    <form id="breachForm" class="scanner-form" novalidate>
+                        <div class="input-group-cyber">
+                            <span class="input-icon"><i data-lucide="mail"></i></span>
+                            <input type="email" id="breachEmailInput" class="cyber-input"
+                                placeholder="Enter your email address (e.g. name@domain.com)..." required
+                                autocomplete="off">
+                            <button type="submit" class="btn btn-primary btn-scan" id="breachScanSubmitBtn">
+                                <i data-lucide="search"></i> CHECK DARK WEB LEAKS
+                            </button>
+                        </div>
+
+                        <div class="preset-buttons-row mt-2">
+                            <span class="preset-label"><i data-lucide="sparkles"></i> Test Presets:</span>
+                            <button type="button" class="btn-preset" id="presetCleanBreachBtn"
+                                data-preset-email="safe.citizen@cyberrakshak.example">📧 safe.citizen@cyberrakshak.example
+                                (Clean - 0 Leaks)</button>
+                            <button type="button" class="btn-preset" id="presetMediumBreachBtn"
+                                data-preset-email="john.doe@gmail.com">⚠️ john.doe@gmail.com
+                                (Exposed Sample)</button>
+                            <button type="button" class="btn-preset" id="presetCriticalBreachBtn"
+                                data-preset-email="admin@company.com">🚨 admin@company.com
+                                (Critical Password Leak)</button>
+                        </div>
+                    </form>
+
+                    <div class="breach-results-box mt-4 hidden" id="breachResultsBox">
+                        <div class="breach-status-banner" id="breachStatusBanner"></div>
+                        <div class="breach-list-grid mt-3" id="breachListGrid"></div>
+                        <div class="breach-mitigation-card mt-3">
+                            <h4><i data-lucide="shield-check"></i> RECOMMENDED 1-CLICK ACTION PLAN:</h4>
+                            <div class="mitigation-steps">
+                                <div class="m-step"><i data-lucide="key-round"></i> <strong>1. Change Passwords
+                                        Immediately:</strong> Change passwords for all accounts using the leaked
+                                    password across websites.</div>
+                                <div class="m-step"><i data-lucide="smartphone"></i> <strong>2. Enable 2FA
+                                        Authentication:</strong> Turn on 2FA / OTP login on Gmail, Instagram, WhatsApp,
+                                    and net banking.</div>
+                                <div class="m-step"><i data-lucide="eye-off"></i> <strong>3. Revoke Active
+                                        Sessions:</strong> Log out of all active web browser sessions in account
+                                    security settings.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 8: AI VOICE DEEPFAKE DETECTOR -->
+                <div class="tab-content hidden" id="tab-voice">
+                    <div class="input-scanner-header">
+                        <h3><i data-lucide="mic"></i> AI Voice Deepfake Detector <span
+                                class="badge-safe-tag ml-2"><i data-lucide="cpu"></i> WAV2VEC2 ACOUSTIC SHIELD</span></h3>
+                        <p>Upload a suspicious voice clip or record live audio to inspect pitch stability, spectral
+                            harmonics, background noise anomalies, and synthetic AI voice-cloning markers.</p>
+                    </div>
+
+                    <!-- Glassmorphic Drag & Drop + Live Recording Upload Module -->
+                    <div class="voice-upload-zone" id="voiceDropZone" tabindex="0" role="region"
+                        aria-label="Upload or drop voice audio sample">
+                        <div class="voice-drop-glow-ring" aria-hidden="true">
+                            <svg class="voice-hero-wave-svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                                <line x1="8" y1="20" x2="8" y2="28" />
+                                <line x1="15" y1="13" x2="15" y2="35" />
+                                <line x1="22" y1="7" x2="22" y2="41" />
+                                <line x1="29" y1="15" x2="29" y2="33" />
+                                <line x1="36" y1="11" x2="36" y2="37" />
+                                <line x1="42" y1="19" x2="42" y2="29" />
+                            </svg>
+                        </div>
+                        <h4 class="voice-drop-title">Drag &amp; Drop Voice Recording or Audio Clip</h4>
+                        <p class="voice-drop-sub">Supports <code>.mp3</code>, <code>.wav</code>, <code>.m4a</code>, and
+                            <code>.ogg</code> &bull; Max file size <strong>15MB</strong></p>
+
+                        <div class="voice-input-actions">
+                            <button type="button" class="btn btn-primary" id="voiceBrowseBtn">
+                                <i data-lucide="upload-cloud"></i> Select Audio File
+                            </button>
+                            <button type="button" class="btn btn-outline voice-record-btn" id="voiceRecordBtn">
+                                <i data-lucide="mic"></i> <span id="voiceRecordBtnLabel">Record Live Sample</span>
+                            </button>
+                            <span class="voice-rec-timer hidden" id="voiceRecTimer">
+                                <span class="voice-rec-dot"></span>
+                                <span id="voiceRecSeconds">00:00</span>
+                            </span>
+                        </div>
+                        <input type="file" id="voiceFileInput"
+                            accept=".mp3,.wav,.m4a,.ogg,audio/mpeg,audio/wav,audio/mp4,audio/ogg"
+                            class="file-input-hidden">
+                    </div>
+
+                    <div class="voice-input-error hidden" id="voiceInputError" role="alert"></div>
+
+                    <!-- Sample Audio Test Chips -->
+                    <div class="quick-samples-pills mt-3" id="voiceSampleChips">
+                        <span class="sample-label"><i data-lucide="sparkles"></i> Preview Sample Audio:</span>
+                        <button type="button" class="pill-btn voice-sample-chip voice-chip-danger"
+                            id="sampleVoiceCloneBtn" data-sample="clone">🤖 Test Sample: AI Clone</button>
+                        <button type="button" class="pill-btn voice-sample-chip voice-chip-safe"
+                            id="sampleVoiceHumanBtn" data-sample="human">🎙️ Test Sample: Real Human</button>
+                    </div>
+
+                    <!-- Inline Audio Playback & Spectrogram/Waveform Visualizer -->
+                    <div class="voice-player-card hidden" id="voicePlayerCard">
+                        <div class="voice-player-header">
+                            <div class="voice-file-info">
+                                <span class="voice-file-badge" id="voiceSourceBadge">AUDIO FILE</span>
+                                <strong class="voice-file-name" id="voiceFileName">sample_audio.wav</strong>
+                                <span class="voice-file-meta" id="voiceFileMeta">WAV &bull; 128 KB</span>
+                            </div>
+                            <button type="button" class="btn btn-outline btn-sm" id="voiceClearBtn" title="Remove audio">
+                                <i data-lucide="trash-2"></i> Clear
+                            </button>
+                        </div>
+
+                        <div class="voice-visualizer-wrap">
+                            <canvas id="voiceWaveformCanvas" width="760" height="96"></canvas>
+                        </div>
+
+                        <div class="voice-player-controls">
+                            <button type="button" class="voice-play-btn" id="voicePlayPauseBtn"
+                                aria-label="Play or pause audio">
+                                <i data-lucide="play" id="voicePlayIcon"></i>
+                            </button>
+                            <input type="range" id="voiceSeekBar" class="voice-seek-bar" min="0" max="100" value="0"
+                                step="0.1" aria-label="Audio playback progress">
+                            <span class="voice-time-display" id="voiceTimeDisplay">00:00 / 00:00</span>
+                            <button type="button" class="btn btn-primary btn-sm" id="voiceAnalyzeBtn">
+                                <i data-lucide="shield-check"></i> Analyze Voice
+                            </button>
+                        </div>
+                        <audio id="voiceAudioEl" preload="metadata"></audio>
+                    </div>
+
+                    <!-- Instant Scanning Progress State -->
+                    <div class="voice-scanning-card hidden" id="voiceScanningState" aria-live="polite">
+                        <div class="voice-scan-pulse-ring">
+                            <i data-lucide="cpu"></i>
+                        </div>
+                        <h4 class="voice-scan-title" id="voiceScanStatusText">Extracting acoustic features with Wav2Vec2...</h4>
+                        <div class="voice-scan-progress-track">
+                            <div class="voice-scan-progress-bar" id="voiceScanProgressBar"></div>
+                        </div>
+                        <div class="voice-scan-stages">
+                            <span class="voice-stage-pill active" id="voiceStage1">1. Wav2Vec2 Embeddings</span>
+                            <span class="voice-stage-pill" id="voiceStage2">2. Pitch &amp; Spectral Harmonics</span>
+                            <span class="voice-stage-pill" id="voiceStage3">3. Vocoder Artifact Scoring</span>
+                        </div>
+                    </div>
+
+                    <!-- Threat Analysis & Verdict Card -->
+                    <div class="voice-verdict-card hidden" id="voiceVerdictCard">
+                        <div class="voice-verdict-header">
+                            <div class="voice-verdict-badge-wrap">
+                                <span class="voice-verdict-badge" id="voiceVerdictBadge">SUSPECTED AI CLONE (High Risk)</span>
+                                <span class="voice-scan-timestamp" id="voiceScanTimestamp">Analyzed just now</span>
+                            </div>
+                            <span class="voice-model-pill" id="voiceModelEngine">Wav2Vec2-XLSR Heuristic Preview</span>
+                        </div>
+
+                        <div class="voice-verdict-grid">
+                            <!-- Authenticity Gauge -->
+                            <div class="voice-gauge-panel">
+                                <h5>AUTHENTICITY GAUGE</h5>
+                                <div class="voice-gauge-wrapper">
+                                    <svg class="voice-gauge-svg" viewBox="0 0 160 160">
+                                        <circle class="voice-gauge-bg" cx="80" cy="80" r="68"></circle>
+                                        <circle class="voice-gauge-fill" id="voiceGaugeFill" cx="80" cy="80" r="68"
+                                            stroke-dasharray="427.26" stroke-dashoffset="427.26"></circle>
+                                    </svg>
+                                    <div class="voice-gauge-center">
+                                        <span class="voice-gauge-score" id="voiceScoreValue">94%</span>
+                                        <span class="voice-gauge-sub" id="voiceConfidenceLabel">Synthetic Confidence</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Acoustic Metrics Grid -->
+                            <div class="voice-metrics-panel">
+                                <h5>ACOUSTIC FORENSIC METRICS</h5>
+                                <div class="voice-metrics-grid" id="voiceMetricsGrid">
+                                    <div class="voice-metric-card">
+                                        <span class="vm-label">Pitch Stability</span>
+                                        <strong class="vm-value" id="metricPitchStability">--</strong>
+                                        <span class="vm-note" id="metricPitchNote">--</span>
+                                    </div>
+                                    <div class="voice-metric-card">
+                                        <span class="vm-label">Spectral Variance</span>
+                                        <strong class="vm-value" id="metricSpectralVariance">--</strong>
+                                        <span class="vm-note" id="metricSpectralNote">--</span>
+                                    </div>
+                                    <div class="voice-metric-card">
+                                        <span class="vm-label">Background Noise Anomaly</span>
+                                        <strong class="vm-value" id="metricNoiseAnomaly">--</strong>
+                                        <span class="vm-note" id="metricNoiseNote">--</span>
+                                    </div>
+                                    <div class="voice-metric-card">
+                                        <span class="vm-label">Synthetic Artifact Markers</span>
+                                        <strong class="vm-value" id="metricArtifactMarkers">--</strong>
+                                        <span class="vm-note" id="metricArtifactNote">--</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Citizen Action Advice -->
+                        <div class="voice-advice-box" id="voiceActionAdvice">
+                            <div class="voice-advice-icon" id="voiceAdviceIcon"><i data-lucide="shield-alert"></i></div>
+                            <div class="voice-advice-content">
+                                <strong id="voiceAdviceTitle">Citizen Action Advice</strong>
+                                <p id="voiceAdviceText">Do not transfer money based on urgent voice requests. Verify caller identity via an alternate phone number.</p>
+                            </div>
+                            <a href="tel:1930" class="btn btn-danger btn-sm hidden" id="voiceCall1930Btn">
+                                <i data-lucide="phone-call"></i> Helpline 1930
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCANNER RESULT DASHBOARD (DYNAMIC DISPLAY) -->
+            <div id="scannerResultArea" class="result-dashboard-card hidden">
+                <div id="scanLoadingState" class="scan-loading-box">
+                    <div class="loading-laser"></div>
+                    <div class="loading-spinner"></div>
+                    <h3 class="loading-title">EXECUTING 4-LAYER AI &amp; THREAT INTEL INSPECTION...</h3>
+                    <div class="loading-steps">
+                        <span class="step-pill" id="step1">✓ SSRF Guard &amp; Normalization</span>
+                        <span class="step-pill" id="step2">⏳ Threat Intel (Safe Browsing, VT, RDAP)</span>
+                        <span class="step-pill" id="step3">⏳ Redirects, TLS &amp; HTML Sampling</span>
+                        <span class="step-pill" id="step4">⏳ AI Reasoning &amp; Hybrid Score</span>
+                    </div>
+                </div>
+
+                <div id="scanOutputState" class="scan-output-wrap">
+                    <div class="result-header-bar" id="resultHeaderBar">
+                        <div class="risk-badge-group">
+                            <span class="risk-status-pill" id="riskStatusPill">CRITICAL THREAT DETECTED</span>
+                            <span class="url-attack-type-tag hidden" id="urlAttackTypeTag">None</span>
+                            <span class="url-cache-badge hidden" id="urlCacheBadge">LIVE</span>
+                            <span class="scan-timestamp" id="scanTimestamp">Scanned at 21:07:30</span>
+                        </div>
+                        <button class="btn btn-outline btn-sm" id="closeResultBtn" type="button"><i data-lucide="x"></i>
+                            Clear Result</button>
+                    </div>
+
+                    <div class="result-grid">
+                        <div class="result-card score-card">
+                            <h4>RISK ASSESSMENT SCORE</h4>
+                            <div class="gauge-wrapper">
+                                <svg class="gauge-svg" viewBox="0 0 160 160">
+                                    <circle class="gauge-bg" cx="80" cy="80" r="70"></circle>
+                                    <circle class="gauge-fill" id="gaugeFill" cx="80" cy="80" r="70"
+                                        stroke-dasharray="440" stroke-dashoffset="440"></circle>
+                                </svg>
+                                <div class="gauge-center">
+                                    <span class="gauge-score" id="gaugeScore">95</span>
+                                    <span class="gauge-max">/ 100</span>
+                                    <span class="gauge-risk-title" id="gaugeRiskTitle">CRITICAL</span>
+                                </div>
+                            </div>
+                            <div class="risk-recommendation" id="riskRecommendation">
+                                🚨 <strong>DO NOT PROCEED:</strong> High probability of financial scam & credentials
+                                theft.
+                            </div>
+                        </div>
+
+                        <div class="result-card metrics-card">
+                            <h4>DIAGNOSTIC THREAT BREAKDOWN</h4>
+                            <div class="scanned-target-banner">
+                                <span class="target-label">Target Analyzed:</span>
+                                <code class="target-value"
+                                    id="targetValue">http://sbi-online-kyc-update.xyz/login.php</code>
+                            </div>
+
+                            <div class="metrics-grid" id="metricsGrid"></div>
+
+                            <div class="threat-reasons-box">
+                                <h5><i data-lucide="shield-alert"></i> Strict Security Violations & Risk Factors:</h5>
+                                <ul class="violations-list" id="violationsList"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4-Layer URL Technical Evidence Grid -->
+                    <div class="url-evidence-section hidden" id="urlEvidenceSection">
+                        <h4 class="url-subpanel-title"><i data-lucide="layers"></i> LIVE TECHNICAL &amp; THREAT INTELLIGENCE EVIDENCE</h4>
+                        <div class="url-evidence-grid" id="urlEvidenceGrid">
+                            <div class="url-evidence-card" id="evSafeBrowsingCard">
+                                <span class="ev-label">Google Safe Browsing v5</span>
+                                <strong class="ev-value" id="evSafeBrowsingVal">--</strong>
+                                <span class="ev-note" id="evSafeBrowsingNote">--</span>
+                            </div>
+                            <div class="url-evidence-card" id="evVirusTotalCard">
+                                <span class="ev-label">VirusTotal v3</span>
+                                <strong class="ev-value" id="evVirusTotalVal">--</strong>
+                                <span class="ev-note" id="evVirusTotalNote">--</span>
+                            </div>
+                            <div class="url-evidence-card" id="evRdapCard">
+                                <span class="ev-label">Domain Age (RDAP)</span>
+                                <strong class="ev-value" id="evRdapVal">--</strong>
+                                <span class="ev-note" id="evRdapNote">--</span>
+                            </div>
+                            <div class="url-evidence-card" id="evTlsCard">
+                                <span class="ev-label">SSL / TLS Certificate</span>
+                                <strong class="ev-value" id="evTlsVal">--</strong>
+                                <span class="ev-note" id="evTlsNote">--</span>
+                            </div>
+                            <div class="url-evidence-card" id="evRedirectsCard">
+                                <div class="ev-row-head">
+                                    <span class="ev-label">Redirect Chain</span>
+                                    <button type="button" class="btn-hop-toggle hidden" id="toggleRedirectsBtn">View Hops</button>
+                                </div>
+                                <strong class="ev-value" id="evRedirectsVal">--</strong>
+                                <span class="ev-note" id="evRedirectsNote">--</span>
+                            </div>
+                        </div>
+
+                        <div class="url-redirect-hops hidden" id="urlRedirectHopsWrap">
+                            <ol class="redirect-hops-list" id="urlRedirectHopsList"></ol>
+                        </div>
+                    </div>
+
+                    <!-- Layer 3: AI Reasoning Panel -->
+                    <div class="url-ai-panel hidden" id="urlAiAnalysisPanel">
+                        <div class="url-ai-header">
+                            <h4><i data-lucide="brain"></i> AI THREAT REASONING &amp; EVIDENCE SUMMARY</h4>
+                            <span class="url-ai-engine-pill" id="urlAiEngineBadge">Gemini AI</span>
+                        </div>
+                        <p class="url-ai-summary" id="urlAiSummary">--</p>
+                        <div class="url-ai-lists-grid">
+                            <div class="url-ai-box red-flags-box">
+                                <h5><i data-lucide="alert-triangle"></i> Evidence-Backed Red Flags</h5>
+                                <ul id="urlAiRedFlags"></ul>
+                            </div>
+                            <div class="url-ai-box safe-signals-box">
+                                <h5><i data-lucide="check-circle"></i> Positive Trust Signals</h5>
+                                <ul id="urlAiSafeSignals"></ul>
+                            </div>
+                        </div>
+                        <div class="url-ai-recommendation" id="urlAiRecommendation"></div>
+                    </div>
+
+                    <!-- Safe Sandbox Preview Card (urlscan.io) -->
+                    <div class="url-sandbox-card hidden" id="urlSandboxPreviewCard">
+                        <div class="url-sandbox-header">
+                            <div>
+                                <h4><i data-lucide="monitor"></i> REMOTE SANDBOX PREVIEW (URLSCAN.IO)</h4>
+                                <span class="url-sandbox-meta" id="urlSandboxMeta">Submitting URL to isolated browser sandbox...</span>
+                            </div>
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm hidden"
+                                id="urlSandboxReportLink">
+                                <i data-lucide="external-link"></i> Full urlscan Report
+                            </a>
+                        </div>
+                        <div class="url-sandbox-body">
+                            <div class="url-sandbox-loading" id="urlSandboxLoading">
+                                <span class="sandbox-spinner"></span>
+                                <span id="urlSandboxStatusText">Rendering sandbox screenshot...</span>
+                            </div>
+                            <div class="url-sandbox-frame hidden" id="urlSandboxFrame">
+                                <img id="urlSandboxImg" src="" alt="Remote sandbox screenshot preview">
+                                <div class="url-sandbox-blur-overlay hidden" id="urlSandboxBlurOverlay">
+                                    <span>⚠️ Preview blurred because this URL was flagged</span>
+                                    <button type="button" class="btn btn-outline btn-sm" id="revealSandboxBtn">
+                                        <i data-lucide="eye"></i> Click to Reveal Preview
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-actions-bar">
+                        <button class="btn btn-outline" id="copyReportBtn" type="button"><i data-lucide="copy"></i> Copy
+                            Scan Technical Report</button>
+                        <button class="btn btn-danger" id="fileComplaintFromScanBtn" type="button"><i
+                                data-lucide="flag"></i> Report This Threat to Cyber Helpline 1930</button>
+                        <button class="btn btn-secondary" id="shareAlertBtn" type="button"><i data-lucide="share-2"></i>
+                            Share Threat Alert</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real-Time Cyber Threat Intelligence Dashboard -->
+    <section class="threat-intel-section" id="threat-feed">
+        <div class="container">
+            <div class="section-title-wrap">
+                <h2 class="section-title"><i data-lucide="activity"></i> Cyber Threat Radar & Live Intelligence Feed
+                </h2>
+                <p class="section-subtitle">Real-time alerts on active digital scam vectors targeting users across India
+                </p>
+            </div>
+
+            <div class="intel-grid">
+                <div class="intel-card intel-feed-card">
+                    <div class="intel-card-header">
+                        <h3><i data-lucide="rss"></i> Trending Scam Alerts (<span id="alertCountBadge">8</span> Active)
+                        </h3>
+                        <span class="badge badge-pulse">UPDATED 2 MINS AGO</span>
+                    </div>
+
+                    <div class="scam-filter-toolbar mb-3">
+                        <div class="scam-filter-pills" id="scamFilterPills">
+                            <button type="button" class="filter-pill active" data-cat="all">All Scams</button>
+                            <button type="button" class="filter-pill" data-cat="banking">UPI & Banking</button>
+                            <button type="button" class="filter-pill" data-cat="extortion">Digital Arrest</button>
+                            <button type="button" class="filter-pill" data-cat="malware">Malware APK</button>
+                            <button type="button" class="filter-pill" data-cat="jobs">Task & Job Fraud</button>
+                        </div>
+                        <div class="scam-search-wrap mt-2">
+                            <input type="text" id="scamAlertSearchInput" class="cyber-input input-sm"
+                                placeholder="🔍 Search scam alerts (e.g., FedEx, YONO, QR, Challan)...">
+                        </div>
+                    </div>
+
+                    <div class="threat-feed-list" id="threatFeedList"></div>
+                </div>
+
+                <div class="intel-card intel-analytics-card">
+                    <div class="intel-card-header">
+                        <h3><i data-lucide="bar-chart-3"></i> Top Impersonated Brands & Vector Risk</h3>
+                    </div>
+
+                    <div class="brand-risk-list">
+                        <div class="brand-item">
+                            <div class="brand-info">
+                                <span class="brand-name">State Bank of India (SBI)</span>
+                                <span class="brand-scam-type">Fake KYC / YONO App Scams</span>
+                            </div>
+                            <div class="risk-bar-wrap">
+                                <div class="risk-bar fill-critical" style="width: 92%;"></div>
+                            </div>
+                            <span class="risk-percentage">92% High Risk</span>
+                        </div>
+
+                        <div class="brand-item">
+                            <div class="brand-info">
+                                <span class="brand-name">Paytm / PhonePe</span>
+                                <span class="brand-scam-type">Fake QR Code / Money Receive Scam</span>
+                            </div>
+                            <div class="risk-bar-wrap">
+                                <div class="risk-bar fill-high" style="width: 84%;"></div>
+                            </div>
+                            <span class="risk-percentage">84% High Risk</span>
+                        </div>
+
+                        <div class="brand-item">
+                            <div class="brand-info">
+                                <span class="brand-name">State Electricity Board</span>
+                                <span class="brand-scam-type">Power Cut SMS & Malicious APK</span>
+                            </div>
+                            <div class="risk-bar-wrap">
+                                <div class="risk-bar fill-high" style="width: 78%;"></div>
+                            </div>
+                            <span class="risk-percentage">78% High Risk</span>
+                        </div>
+
+                        <div class="brand-item">
+                            <div class="brand-info">
+                                <span class="brand-name">Customs & FedEx Courier</span>
+                                <span class="brand-scam-type">Digital Arrest / Drugs Found Phone Call</span>
+                            </div>
+                            <div class="risk-bar-wrap">
+                                <div class="risk-bar fill-medium" style="width: 71%;"></div>
+                            </div>
+                            <span class="risk-percentage">71% Medium Risk</span>
+                        </div>
+                    </div>
+
+                    <div class="intel-tip-box mt-3">
+                        💡 <strong>Cyber Security Golden Rule:</strong> Never enter your UPI PIN to RECEIVE money.
+                        Entering UPI PIN always DEDUCTS money from your bank account!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Micro-Learning Cyber Safety Academy Section -->
+    <section class="micro-learning-section" id="micro-learning">
+        <div class="container">
+            <div class="section-title-wrap text-center">
+                <h2 class="section-title"><i data-lucide="book-open"></i> Proactive Micro-Learning Cyber Academy</h2>
+                <p class="section-subtitle">2-Minute Bite-Sized Interactive Courses & Skill Check Quizzes</p>
+            </div>
+
+            <div class="academy-progress-banner mb-4">
+                <div class="banner-badge-icon">
+                    <i data-lucide="award" class="award-icon"></i>
+                </div>
+                <div class="banner-info">
+                    <div class="banner-title-flex">
+                        <strong>My Academy Progress: <span id="academyCompletedCount">0</span> / 5 Courses
+                            Completed</strong>
+                        <span class="badge badge-warning" id="academyMasterBadge">🛡️ NOVICE RAKSHAK</span>
+                    </div>
+                    <div class="academy-progress-track mt-2">
+                        <div class="academy-progress-fill" id="academyProgressFill" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="academy-courses-grid">
+                <div class="course-card" data-module="1">
+                    <div class="course-card-top">
+                        <span class="course-time-tag"><i data-lucide="clock"></i> 6 MINS</span>
+                        <span class="course-status-check hidden" id="courseCheck1">✓ COMPLETED</span>
+                    </div>
+                    <div class="course-icon-wrap cyan"><i data-lucide="link"></i></div>
+                    <h3>1. How to Spot a Phishing Link in 6 Minutes</h3>
+                    <p>Learn to detect typosquatting domains (e.g. <code>sbi-yono.top</code> vs <code>sbi.co.in</code>),
+                        hidden redirects, and fake SSL certificates.</p>
+                    <div class="card-progress-wrap mt-2">
+                        <div class="card-progress-track">
+                            <div class="card-progress-fill" id="cardProgress1" style="width:0%"></div>
+                        </div>
+                        <span class="card-progress-pct" id="cardProgressPct1">0%</span>
+                    </div>
+                    <button type="button" class="btn btn-outline w-100 btn-sm mt-3" id="courseBtn1"
+                        onclick="MicroLearningEngine.openModule(1)">
+                        <i data-lucide="play-circle"></i> Start Course
+                    </button>
+                </div>
+
+                <div class="course-card" data-module="2">
+                    <div class="course-card-top">
+                        <span class="course-time-tag"><i data-lucide="clock"></i> 2 MINS</span>
+                        <span class="course-status-check hidden" id="courseCheck2">✓ COMPLETED</span>
+                    </div>
+                    <div class="course-icon-wrap purple"><i data-lucide="shield-check"></i></div>
+                    <h3>2. Securing Your WhatsApp with 2FA & PIN Lock</h3>
+                    <p>Prevent WhatsApp SIM swap hijack and OTP theft by enabling 6-digit Two-Factor Authentication
+                        (2FA).</p>
+                    <div class="card-progress-wrap mt-2">
+                        <div class="card-progress-track">
+                            <div class="card-progress-fill" id="cardProgress2" style="width:0%"></div>
+                        </div>
+                        <span class="card-progress-pct" id="cardProgressPct2">0%</span>
+                    </div>
+                    <button type="button" class="btn btn-outline w-100 btn-sm mt-3" id="courseBtn2"
+                        onclick="MicroLearningEngine.openModule(2)">
+                        <i data-lucide="play-circle"></i> Start Course
+                    </button>
+                </div>
+
+                <div class="course-card" data-module="3">
+                    <div class="course-card-top">
+                        <span class="course-time-tag"><i data-lucide="clock"></i> 2 MINS</span>
+                        <span class="course-status-check hidden" id="courseCheck3">✓ COMPLETED</span>
+                    </div>
+                    <div class="course-icon-wrap green"><i data-lucide="indian-rupee"></i></div>
+                    <h3>3. UPI PIN Safety: Never Enter PIN to RECEIVE Money</h3>
+                    <p>Master the #1 Golden Rule of UPI payments: UPI PIN is ONLY entered to SEND or DEBIT money from
+                        your bank account!</p>
+                    <div class="card-progress-wrap mt-2">
+                        <div class="card-progress-track">
+                            <div class="card-progress-fill" id="cardProgress3" style="width:0%"></div>
+                        </div>
+                        <span class="card-progress-pct" id="cardProgressPct3">0%</span>
+                    </div>
+                    <button type="button" class="btn btn-outline w-100 btn-sm mt-3" id="courseBtn3"
+                        onclick="MicroLearningEngine.openModule(3)">
+                        <i data-lucide="play-circle"></i> Start Course
+                    </button>
+                </div>
+
+                <div class="course-card" data-module="4">
+                    <div class="course-card-top">
+                        <span class="course-time-tag"><i data-lucide="clock"></i> 2 MINS</span>
+                        <span class="course-status-check hidden" id="courseCheck4">✓ COMPLETED</span>
+                    </div>
+                    <div class="course-icon-wrap danger"><i data-lucide="smartphone"></i></div>
+                    <h3>4. Detecting Malicious APKs & RAT Trojan Infection</h3>
+                    <p>How to identify fake electricity bill APKs, unverified side-loaded apps, and dangerous
+                        accessibility permissions.</p>
+                    <div class="card-progress-wrap mt-2">
+                        <div class="card-progress-track">
+                            <div class="card-progress-fill" id="cardProgress4" style="width:0%"></div>
+                        </div>
+                        <span class="card-progress-pct" id="cardProgressPct4">0%</span>
+                    </div>
+                    <button type="button" class="btn btn-outline w-100 btn-sm mt-3" id="courseBtn4"
+                        onclick="MicroLearningEngine.openModule(4)">
+                        <i data-lucide="play-circle"></i> Start Course
+                    </button>
+                </div>
+
+                <div class="course-card" data-module="5">
+                    <div class="course-card-top">
+                        <span class="course-time-tag"><i data-lucide="clock"></i> 2 MINS</span>
+                        <span class="course-status-check hidden" id="courseCheck5">✓ COMPLETED</span>
+                    </div>
+                    <div class="course-icon-wrap amber"><i data-lucide="phone-off"></i></div>
+                    <h3>5. Surviving Digital Arrest & Fake Police Call Extortion</h3>
+                    <p>Recognize fake police/CBI/Customs video calls. Police NEVER place citizens under "Digital Arrest"
+                        via Skype or WhatsApp!</p>
+                    <div class="card-progress-wrap mt-2">
+                        <div class="card-progress-track">
+                            <div class="card-progress-fill" id="cardProgress5" style="width:0%"></div>
+                        </div>
+                        <span class="card-progress-pct" id="cardProgressPct5">0%</span>
+                    </div>
+                    <button type="button" class="btn btn-outline w-100 btn-sm mt-3" id="courseBtn5"
+                        onclick="MicroLearningEngine.openModule(5)">
+                        <i data-lucide="play-circle"></i> Start Course
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Micro-Learning Interactive Reader Modal -->
+    <div class="academy-modal-overlay hidden" id="academyModal">
+        <div class="academy-modal-card">
+            <div class="academy-modal-header">
+                <h3 id="academyModalTitle">Module Title</h3>
+                <button type="button" class="sos-close-btn" id="academyModalCloseBtn"><i data-lucide="x"></i></button>
+            </div>
+            <div class="academy-modal-body" id="academyModalBody"></div>
+        </div>
+    </div>
+
+    <!-- 1-Click Bank Account & Card Lock Emergency Directory -->
+    <section class="bank-hotlines-section" id="bank-hotlines">
+        <div class="container">
+            <div class="section-title-wrap text-center">
+                <div class="mb-2"><span class="badge-safe-tag"><i data-lucide="shield-check"></i> 100% SAFE OFFICIAL
+                        VERIFIED NUMBERS</span></div>
+                <h2 class="section-title"><i data-lucide="shield-off"></i> 1-Click Bank Account & Card Lock Directory
+                </h2>
+                <p class="section-subtitle">Instant emergency hotlines, SMS block codes, and official portals to freeze
+                    compromised bank accounts, debit/credit cards, and UPI VPAs</p>
+            </div>
+
+            <div class="hotlines-toolbar">
+                <div class="hotlines-search-wrap">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="bankSearchInput" class="cyber-input"
+                        placeholder="🔍 Search Bank or Helpline (e.g. SBI, HDFC, ICICI, PNB, Cyber Helpline 1930)...">
+                </div>
+                <div class="hotlines-tab-group">
+                    <button type="button" class="filter-pill active" id="filterBankTab"
+                        onclick="switchHotlineCategory('banks')">🏦 Bank Account & Card Lock</button>
+                    <button type="button" class="filter-pill" id="filterStatutoryTab"
+                        onclick="switchHotlineCategory('statutory')">🏛️ Statutory Cyber & Law Helplines</button>
+                </div>
+            </div>
+
+            <div class="bank-grid-container mt-3" id="bankDirectoryGrid">
+                <!-- Dynamically generated bank cards & helpline cards -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 1-Click Bank Lock Emergency Modal Window -->
+    <div class="sos-modal-overlay hidden" id="bankLockModal">
+        <div class="sos-modal-card bank-modal-card">
+            <div class="sos-modal-header">
+                <h3><i data-lucide="lock"></i> Emergency 1-Click Bank & Card Freeze Directory <span
+                        class="badge-safe-tag ml-2"><i data-lucide="shield-check"></i> 100% SAFE</span></h3>
+                <button type="button" class="sos-close-btn" id="closeBankLockModalBtn"><i data-lucide="x"></i></button>
+            </div>
+            <div class="bank-modal-body">
+                <div class="emergency-alert-banner mb-3">
+                    🚨 <strong>EMERGENCY FRAUD STEP:</strong> Call <strong>1930 National Cyber Helpline</strong>
+                    immediately within 2 hours of money loss to freeze scammer bank accounts across India!
+                </div>
+                <input type="text" id="modalBankSearchInput" class="cyber-input mb-3"
+                    placeholder="🔍 Quick search your bank (SBI, HDFC, ICICI, Axis, PNB...)...">
+                <div class="bank-modal-grid" id="modalBankDirectoryGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cyber Incident Reporting & Guided Victim Assistant -->
+    <section class="reporting-section" id="reporting">
+        <div class="container">
+            <div class="section-title-wrap text-center">
+                <div class="mb-2"><span class="badge-safe-tag safe-gold"><i data-lucide="key"></i> 100% SAFE -
+                        ZERO-KNOWLEDGE AES-256 ENCRYPTED</span></div>
+                <h2 class="section-title"><i data-lucide="shield-alert"></i> Guided Victim Assistance & AES-256 Evidence
+                    Vault</h2>
+                <p class="section-subtitle">Step-by-step incident wizard, zero-knowledge encrypted evidence locker, &
+                    emergency police FIR generator.</p>
+            </div>
+
+            <div class="guided-wizard-container" id="guidedWizardContainer">
+                <div class="wizard-step-progress">
+                    <div class="step-progress-item active" id="stepPill1">
+                        <span class="step-num-bubble">1</span>
+                        <span>1. Incident Category</span>
+                    </div>
+                    <div class="step-progress-item" id="stepPill2">
+                        <span class="step-num-bubble">2</span>
+                        <span>2. Impact & Details</span>
+                    </div>
+                    <div class="step-progress-item" id="stepPill3">
+                        <span class="step-num-bubble">3</span>
+                        <span>3. AES-256 Vault</span>
+                    </div>
+                    <div class="step-progress-item" id="stepPill4">
+                        <span class="step-num-bubble">4</span>
+                        <span>4. Official Police FIR</span>
+                    </div>
+                </div>
+
+                <div class="wizard-card-box">
+                    <div class="wizard-step-panel active" id="wizardStep1">
+                        <div class="wizard-header">
+                            <h3><i data-lucide="help-circle"></i> What type of cyber incident occurred?</h3>
+                            <p>Select the option below that best describes your situation to route to the correct
+                                emergency protocol.</p>
+                        </div>
+
+                        <div class="incident-question-cards">
+                            <div class="question-card" data-category="UPI / Net Banking Money Loss Fraud">
+                                <div class="q-icon-wrap danger"><i data-lucide="indian-rupee"></i></div>
+                                <div class="q-content">
+                                    <h4>"Did you lose money in a fraud?"</h4>
+                                    <p>Unauthorized UPI transfer, fake QR code, netbanking debit, OTP scam, or OLX
+                                        refund fraud.</p>
+                                </div>
+                                <span class="q-select-badge">SELECT <i data-lucide="chevron-right"></i></span>
+                            </div>
+
+                            <div class="question-card" data-category="Social Media / Email Account Hacked">
+                                <div class="q-icon-wrap warning"><i data-lucide="lock"></i></div>
+                                <div class="q-content">
+                                    <h4>"Was your social media / email hacked?"</h4>
+                                    <p>Instagram takeover, WhatsApp OTP hijack, Facebook impersonation, or compromised
+                                        Gmail.</p>
+                                </div>
+                                <span class="q-select-badge">SELECT <i data-lucide="chevron-right"></i></span>
+                            </div>
+
+                            <div class="question-card" data-category="Online Harassment & Cyber Stalking">
+                                <div class="q-icon-wrap warning"><i data-lucide="alert-octagon"></i></div>
+                                <div class="q-content">
+                                    <h4>"Are you facing online harassment / blackmail?"</h4>
+                                    <p>Cyberstalking, morphing photos, loan app extortion, blackmail, or abusive message
+                                        threats.</p>
+                                </div>
+                                <span class="q-select-badge">SELECT <i data-lucide="chevron-right"></i></span>
+                            </div>
+
+                            <div class="question-card" data-category="Fake Electricity Bill / APK Malware Infection">
+                                <div class="q-icon-wrap danger"><i data-lucide="smartphone"></i></div>
+                                <div class="q-content">
+                                    <h4>"Did you install a suspicious APK / file?"</h4>
+                                    <p>Power cut SMS APK, fake WhatsApp update, Remote Access Trojan (RAT), or malware
+                                        file.</p>
+                                </div>
+                                <span class="q-select-badge">SELECT <i data-lucide="chevron-right"></i></span>
+                            </div>
+
+                            <div class="question-card" data-category="Digital Arrest / Fake Police-Customs Call">
+                                <div class="q-icon-wrap danger"><i data-lucide="phone-off"></i></div>
+                                <div class="q-content">
+                                    <h4>"Did you receive a Digital Arrest call?"</h4>
+                                    <p>Fake police/CBI/Customs phone call claiming illegal parcel or drugs found in
+                                        courier.</p>
+                                </div>
+                                <span class="q-select-badge">SELECT <i data-lucide="chevron-right"></i></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wizard-step-panel hidden" id="wizardStep2">
+                        <div class="wizard-header">
+                            <h3><i data-lucide="edit-3"></i> Key Details & Impact Assessment</h3>
+                            <p>Provide specific details of the incident to help build a legally solid police report.</p>
+                        </div>
+
+                        <form id="wizardDetailsForm" class="complaint-form">
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label>Selected Category</label>
+                                    <input type="text" id="wizCategory" class="cyber-input" readonly
+                                        placeholder="Category selected in Step 1">
+                                </div>
+                                <div class="form-group">
+                                    <label>Date & Approx Time of Fraud</label>
+                                    <input type="datetime-local" id="wizDateTime" class="cyber-input" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label>Financial Loss Amount (INR ₹)</label>
+                                    <input type="number" id="wizAmount" class="cyber-input"
+                                        placeholder="e.g. 25000 (Enter 0 if no financial loss)" min="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Bank Transaction UTR / Ref ID (If applicable)</label>
+                                    <input type="text" id="wizUtr" class="cyber-input" placeholder="e.g. 429104810291">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Scammer Identifier (Phone Number, UPI VPA Handle, Scam Website URL)</label>
+                                <input type="text" id="wizScammerDetail" class="cyber-input"
+                                    placeholder="e.g. +91 9876543210 or scammer-payee@ybl" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Detailed Incident Narrative (Step-by-step description of what happened)</label>
+                                <textarea id="wizDescription" class="cyber-textarea" rows="4"
+                                    placeholder="Explain clearly: How did the scammer contact you? What instructions did they give? What messages or links were exchanged?"
+                                    required></textarea>
+                            </div>
+
+                            <div class="wizard-btn-row">
+                                <button type="button" class="btn btn-outline" id="wizBackToStep1"><i
+                                        data-lucide="arrow-left"></i> Back</button>
+                                <button type="submit" class="btn btn-primary">Proceed to Evidence Vault <i
+                                        data-lucide="arrow-right"></i></button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="wizard-step-panel hidden" id="wizardStep3">
+                        <div class="wizard-header">
+                            <h3><i data-lucide="shield-check"></i> AES-256 Zero-Knowledge Evidence Vault</h3>
+                            <p>Securely attach evidence files (screenshots, chat exports, call recordings). All files
+                                are hashed with SHA-256 for court admissibility and encrypted client-side using AES-GCM
+                                256-bit key derivation.</p>
+                        </div>
+
+                        <div class="vault-security-status-banner">
+                            <div class="v-status-icon"><i data-lucide="lock" class="glow-lock"></i></div>
+                            <div class="v-status-info">
+                                <strong>Zero-Knowledge Browser Cryptography:</strong>
+                                <span>PBKDF2 (100k iterations) + AES-GCM-256 Encryption & Sec 65B SHA-256 Cryptographic
+                                    Digesting</span>
+                            </div>
+                            <div class="v-status-badge" id="vaultLockStatusBadge">🔓 VAULT OPEN</div>
+                        </div>
+
+                        <div class="vault-upload-panel mt-3">
+                            <div class="drop-zone-cyber" id="vaultDropZone">
+                                <i data-lucide="upload-cloud" class="upload-icon" style="color:var(--cyber-cyan);"></i>
+                                <h4>Drag & Drop Evidence Files Here (Screenshots, PDFs, Audio, APKs)</h4>
+                                <p class="drop-subtext">Each file will be automatically analyzed for SHA-256 checksum
+                                    hash integrity.</p>
+                                <input type="file" id="vaultFileInput" multiple class="file-input-hidden">
+                                <div class="vault-file-actions mt-2">
+                                    <button type="button" class="btn btn-outline btn-sm"
+                                        onclick="document.getElementById('vaultFileInput').click()"><i
+                                            data-lucide="file-plus"></i> Select Files from Device</button>
+                                    <button type="button" class="btn btn-outline btn-sm" id="loadSampleEvidenceBtn"><i
+                                            data-lucide="paperclip"></i> Load Sample Evidence Screenshot</button>
+                                </div>
+                            </div>
+
+                            <div class="vault-file-list-header mt-3">
+                                <h5><i data-lucide="folder"></i> Staged Evidence Files (<span
+                                        id="vaultFileCount">0</span> Items)</h5>
+                                <button type="button" class="btn btn-danger btn-sm hidden" id="clearVaultBtn"><i
+                                        data-lucide="trash-2"></i> Clear Vault</button>
+                            </div>
+
+                            <div class="vault-file-list" id="vaultFileList">
+                                <div class="empty-vault-notice">
+                                    <i data-lucide="file-warning"></i>
+                                    <p>No evidence files attached yet. Drop screenshots, PDF bank statements, or chat
+                                        logs above.</p>
+                                </div>
+                            </div>
+
+                            <div class="vault-passphrase-card mt-4">
+                                <h4><i data-lucide="key"></i> Vault Secret Encryption Key</h4>
+                                <p class="passphrase-hint">Set a secret passphrase to encrypt your evidence bundle
+                                    before export. Keep this passphrase safe to decrypt the vault later.</p>
+
+                                <div class="passphrase-input-wrap">
+                                    <div class="input-group-cyber">
+                                        <input type="password" id="vaultPassphrase" class="cyber-input"
+                                            value="RakshakSafePass2026!" placeholder="Set strong passphrase...">
+                                        <button type="button" class="btn-toggle-pass" id="togglePassBtn"
+                                            title="Toggle Passphrase Visibility"><i data-lucide="eye"
+                                                id="togglePassIcon"></i></button>
+                                        <button type="button" class="btn btn-primary" id="encryptVaultBtn"><i
+                                                data-lucide="lock"></i> Encrypt Vault & Generate Package</button>
+                                    </div>
+                                </div>
+
+                                <div class="pass-strength-row mt-2">
+                                    <span class="pass-strength-label">Passphrase Strength:</span>
+                                    <div class="pass-strength-bar">
+                                        <div class="pass-strength-fill" id="passStrengthFill" style="width: 80%;"></div>
+                                    </div>
+                                    <span class="pass-strength-text" id="passStrengthText">STRONG</span>
+                                </div>
+
+                                <div class="vault-export-actions mt-3">
+                                    <button type="button" class="btn btn-outline btn-sm" id="downloadEncryptedVaultBtn"
+                                        disabled><i data-lucide="download"></i> Download Encrypted Vault
+                                        (.vault)</button>
+                                    <label for="importVaultInput" class="btn btn-outline btn-sm"><i
+                                            data-lucide="upload"></i> Import & Decrypt Existing Vault</label>
+                                    <input type="file" id="importVaultInput" accept=".vault,.json"
+                                        class="file-input-hidden">
+                                </div>
+                            </div>
+
+                            <div class="wizard-btn-row mt-4">
+                                <button type="button" class="btn btn-outline" id="wizBackToStep2"><i
+                                        data-lucide="arrow-left"></i> Back</button>
+                                <button type="button" class="btn btn-primary" id="wizGoToStep4">Generate Official Police
+                                    Complaint <i data-lucide="arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wizard-step-panel hidden" id="wizardStep4">
+                        <div class="wizard-header">
+                            <h3><i data-lucide="file-check-2"></i> Formatted Official Cyber Police Complaint Statement
+                            </h3>
+                            <p>Legally formatted FIR complaint statement featuring Section 65B Evidence Act
+                                certification and cryptographic SHA-256 evidence manifest.</p>
+                        </div>
+
+                        <!-- Golden Hour Emergency Alert (if financial loss) -->
+                        <div class="emergency-alert-banner mb-3 hidden" id="goldenHourAlertBanner">
+                            🚨 <strong>CRITICAL GOLDEN HOUR STEP:</strong> Financial loss detected (<span
+                                id="goldenHourAmountText" style="color:#00ff88; font-weight:700;">₹0</span>). Call the
+                            <strong>National Cyber Crime Helpline at 1930</strong> immediately to freeze the fraudster's
+                            beneficiary bank account before funds are siphoned away!
+                            <div class="mt-2">
+                                <a href="tel:1930" class="btn btn-danger btn-sm"><i data-lucide="phone-call"></i> Call
+                                    1930 Helpline Now</a>
+                            </div>
+                        </div>
+
+                        <div class="fir-certificate-badge mb-3">
+                            <i data-lucide="award"></i> <strong>CERTIFIED STATEMENT:</strong> Admissible under Indian
+                            Evidence Act Sec 65B & IT Act Sec 66D/66C
+                        </div>
+
+                        <div class="complaint-text-box" id="complaintOutputText">[Generating complaint statement...]
+                        </div>
+
+                        <div class="report-box-actions mt-3">
+                            <button type="button" class="btn btn-primary" id="copyComplaintBtn"><i
+                                    data-lucide="copy"></i> Copy FIR Statement</button>
+                            <button type="button" class="btn btn-secondary" id="downloadComplaintBtn"><i
+                                    data-lucide="download"></i> Download Statement (.TXT)</button>
+                            <button type="button" class="btn btn-outline" id="printComplaintBtn"><i
+                                    data-lucide="printer"></i> Print Statement</button>
+                            <button type="button" class="btn btn-danger" id="officialSubmitGovBtn"><i
+                                    data-lucide="external-link"></i> Copy &amp; Open cybercrime.gov.in</button>
+                        </div>
+
+                        <!-- Official Government Submission & Guidance Section -->
+                        <div class="gov-guidance-card mt-4">
+                            <div class="gov-guidance-header">
+                                <div class="gov-badge-icon">🏛️</div>
+                                <div>
+                                    <h4>Official Government Cyber Crime Reporting &amp; Redirection</h4>
+                                    <p>Select the verified government authority matching your incident to file official
+                                        charges and freeze accounts:</p>
+                                </div>
+                            </div>
+
+                            <div class="gov-portals-grid mt-3">
+                                <div class="gov-portal-item">
+                                    <div class="gov-portal-top">
+                                        <span class="portal-badge official">MHA Official</span>
+                                        <h5>National Cyber Crime Reporting Portal</h5>
+                                    </div>
+                                    <p>Lodge formal complaints for financial fraud, hacking, stalking, or child/women
+                                        safety incidents.</p>
+                                    <button type="button" class="btn btn-sm btn-primary w-100"
+                                        onclick="launchGovPortal('https://cybercrime.gov.in', 'National Cyber Crime Portal')">
+                                        <i data-lucide="external-link"></i> Submit at cybercrime.gov.in
+                                    </button>
+                                </div>
+
+                                <div class="gov-portal-item">
+                                    <div class="gov-portal-top">
+                                        <span class="portal-badge tollfree">Toll-Free 24x7</span>
+                                        <h5>Citizen Financial Cyber Fraud (1930)</h5>
+                                    </div>
+                                    <p>Direct emergency helpline operated by Indian Cyber Crime Coordination Centre
+                                        (I4C) for real-time bank freeze.</p>
+                                    <a href="tel:1930" class="btn btn-sm btn-danger w-100">
+                                        <i data-lucide="phone-call"></i> Call 1930 Immediate Freeze
+                                    </a>
+                                </div>
+
+                                <div class="gov-portal-item">
+                                    <div class="gov-portal-top">
+                                        <span class="portal-badge dot">DoT Sanchar Saathi</span>
+                                        <h5>Chakshu Fraud Communication Facility</h5>
+                                    </div>
+                                    <p>Report suspected scam phone calls, fraudulent SMS, and fake WhatsApp numbers to
+                                        the Telecom Ministry.</p>
+                                    <button type="button" class="btn btn-sm btn-outline w-100"
+                                        onclick="launchGovPortal('https://sancharsaathi.gov.in/sfc/', 'Chakshu Sanchar Saathi')">
+                                        <i data-lucide="external-link"></i> Report on Sanchar Saathi
+                                    </button>
+                                </div>
+
+                                <div class="gov-portal-item">
+                                    <div class="gov-portal-top">
+                                        <span class="portal-badge rbi">Reserve Bank of India</span>
+                                        <h5>RBI Sachet Portal</h5>
+                                    </div>
+                                    <p>Report illegal loan applications, unauthorized trading pools, and fake crypto
+                                        investment platforms.</p>
+                                    <button type="button" class="btn btn-sm btn-outline w-100"
+                                        onclick="launchGovPortal('https://sachet.rbi.org.in', 'RBI Sachet')">
+                                        <i data-lucide="external-link"></i> Report to RBI Sachet
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 4-Step Practical Filing Walkthrough -->
+                            <div class="gov-walkthrough-box mt-3">
+                                <h5><i data-lucide="info"></i> Quick 4-Step Filing Guide for cybercrime.gov.in:</h5>
+                                <ol class="gov-steps-list">
+                                    <li><strong>Copy Your Statement:</strong> Click the <em>Copy FIR Statement</em>
+                                        button above (it copies your legal clauses and SHA-256 evidence hashes).</li>
+                                    <li><strong>Citizen Login on Government Portal:</strong> Open <a
+                                            href="https://cybercrime.gov.in" target="_blank"
+                                            rel="noopener">cybercrime.gov.in</a> and login using your mobile number and
+                                        OTP.</li>
+                                    <li><strong>Select Category:</strong> Choose <em>"Report Financial Fraud"</em> or
+                                        <em>"Report Other Cyber Crime"</em> matching your incident category.
+                                    </li>
+                                    <li><strong>Paste &amp; Upload Evidence:</strong> Paste the copied statement in the
+                                        incident description box, attach your downloaded encrypted evidence bundle
+                                        (.vault / screenshots), and submit to receive your official Government
+                                        Acknowledgment Number.</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="wizard-btn-row mt-4">
+                            <button type="button" class="btn btn-outline" id="wizBackToStep3"><i
+                                    data-lucide="arrow-left"></i> Back to Evidence Vault</button>
+                            <button type="button" class="btn btn-outline" id="wizStartOverBtn"><i
+                                    data-lucide="rotate-ccw"></i> Start New Incident Report</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency SOS Modal -->
+    <div class="sos-modal-overlay hidden" id="sosModal">
+        <div class="sos-modal-card">
+            <div class="sos-modal-header">
+                <div class="sos-title-group">
+                    <span class="sos-badge-alarm">🚨 CRITICAL FINANCIAL EMERGENCY</span>
+                    <h3>National Cyber Crime SOS & Golden Hour Action</h3>
+                </div>
+                <button type="button" class="sos-close-btn" id="closeSosModalBtn"><i data-lucide="x"></i></button>
+            </div>
+
+            <div class="sos-modal-body">
+                <div class="golden-hour-banner">
+                    <div class="gh-timer-wrap">
+                        <div class="gh-timer-title"><i data-lucide="clock"></i> GOLDEN HOUR COUNTDOWN</div>
+                        <div class="gh-clock" id="goldenHourClock">01:59:59</div>
+                    </div>
+                </div>
+
+                <div class="sos-call-action-box">
+                    <a href="tel:1930" class="btn-sos-call">
+                        <i data-lucide="phone-call" class="sos-phone-icon"></i>
+                        <div>
+                            <span class="sos-call-sub">NATIONAL CYBER CRIME HELPLINE</span>
+                            <span class="sos-call-main">CALL 1930 (FREE 24X7)</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="bank-freeze-directory mt-3">
+                    <h4><i data-lucide="credit-card"></i> 1-Click Bank Account & Card Lock Hotlines:</h4>
+                    <div class="bank-chips-grid">
+                        <a href="tel:18001234" class="bank-chip"><span>SBI</span> <strong>1800 1234</strong></a>
+                        <a href="tel:18002026161" class="bank-chip"><span>HDFC</span> <strong>1800 202 6161</strong></a>
+                        <a href="tel:18001080" class="bank-chip"><span>ICICI</span> <strong>1800 1080</strong></a>
+                        <a href="tel:18604195555" class="bank-chip"><span>AXIS</span> <strong>1860 419 5555</strong></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Citizen Case Tracker Section -->
+    <section class="community-section" id="community-network">
+        <div class="container">
+            <div class="section-title-wrap text-center">
+                <h2 class="section-title"><i data-lucide="shield-check"></i> Citizen Incident & Case Tracker</h2>
+                <p class="section-subtitle">Real-time status updates and resolution tracking for citizen reported
+                    incidents</p>
+            </div>
+
+            <div class="role-dashboard-container mb-5">
+                <div class="dashboard-role-panel active" id="citizenDashboardView">
+                    <div class="dash-card">
+                        <div class="dash-card-header" style="margin-bottom: 1rem;">
+                            <h3><i data-lucide="file-clock"></i> My Reported Incident Cases</h3>
+                        </div>
+                        <div class="citizen-case-list" id="citizenCaseList">
+                            <div class="case-item-card">
+                                <div>
+                                    <div class="case-id-tag">CR-2026-0814</div>
+                                    <div class="case-title-txt">Unauthorized UPI Debit / Phishing QR Code</div>
+                                </div>
+                                <span class="badge badge-success">Under Review • 1930 Acknowledged</span>
+                            </div>
+                            <div class="case-item-card">
+                                <div>
+                                    <div class="case-id-tag">CR-2026-0922</div>
+                                    <div class="case-title-txt">Suspicious Electricity Bill APK Message</div>
+                                </div>
+                                <span class="badge badge-safe">Threat Neutralized</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Safety IQ Section -->
+    <section class="cyber-iq-section" id="cyber-iq">
+        <div class="container">
+            <div class="section-title-wrap text-center">
+                <h2 class="section-title"><i data-lucide="brain"></i> Interactive Cyber Safety IQ Simulator</h2>
+                <p class="section-subtitle">Test your digital scam detection skills, earn Defender Badges, and download
+                    your Official Cyber Safety Certificate</p>
+            </div>
+
+            <div class="quiz-card" id="quizCard">
+                <div class="quiz-top-bar">
+                    <div class="quiz-meta-group">
+                        <span class="quiz-step-tag" id="quizStepTag">Question 1 / 6</span>
+                        <span class="quiz-streak-tag" id="quizStreakTag">🔥 Streak: 0</span>
+                    </div>
+                    <div class="quiz-score-tag">
+                        <span>Cyber IQ: <strong id="currentQuizScore">0</strong>/100</span>
+                    </div>
+                </div>
+
+                <div class="quiz-timer-wrap">
+                    <div class="quiz-timer-fill" id="quizTimerFill" style="width: 100%;"></div>
+                </div>
+
+                <div class="quiz-progress-bar">
+                    <div class="quiz-progress-fill" id="quizProgressFill" style="width: 0%;"></div>
+                </div>
+
+                <div class="quiz-body" id="quizBody">
+                    <!-- Dynamic Questions / Score Card Rendered via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="cyber-footer">
+        <div class="container text-center">
+            <p>© 2026 CyberRakshak Security Platform. Designed for Maximum Digital Safety.</p>
+        </div>
+    </footer>
+
+    <!-- Floating AI Chatbot Widget -->
+    <div class="ai-chatbot-wrapper">
+        <button type="button" class="ai-fab-btn" id="aiFabBtn">
+            <div class="ai-fab-icon-wrap">
+                <i data-lucide="bot" class="ai-fab-icon"></i>
+                <span class="ai-fab-pulse"></span>
+            </div>
+            <span class="ai-fab-label">Rakshak AI</span>
+        </button>
+
+        <div class="ai-chat-card hidden" id="aiChatCard">
+            <div class="ai-chat-header">
+                <div class="ai-header-title-group">
+                    <div class="ai-name">RAKSHAK <span class="highlight-cyan">AI</span> ASSISTANT</div>
+                    <span class="live-ai-status-badge"><span class="pulse-dot-green"></span> LIVE DUAL AI ENGINE (Grok +
+                        Gemini 2.5)</span>
+                </div>
+                <div class="ai-header-controls">
+                    <button type="button" class="ai-header-btn" id="aiTtsToggleBtn"
+                        title="Toggle Live AI Voice Audio Response">
+                        <i data-lucide="volume-2" id="aiTtsIcon"></i>
+                    </button>
+                    <button type="button" class="ai-header-btn" id="aiCloseBtn" title="Close Assistant"><i
+                            data-lucide="x"></i></button>
+                </div>
+            </div>
+
+            <div class="ai-chat-body" id="aiChatBody">
+                <div class="ai-msg bot">
+                    <div class="msg-bubble">
+                        <div class="msg-sender">🛡️ RAKSHAK AI ASSISTANT</div>
+                        <div class="msg-content">Namaste! 🙏 I am <strong>Cyber Rakshak AI</strong> powered by
+                            <strong>Grok</strong>. Have you experienced an online scam, or do you have a security
+                            question? I am here to help.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-quick-chips" id="aiQuickChips">
+                <button type="button" class="chip-btn" onclick="sendQuickChip('🚨 I lost money in an online fraud!')">🚨
+                    Lost Money (1930)</button>
+                <button type="button" class="chip-btn"
+                    onclick="sendQuickChip('💬 Is this WhatsApp Stock Market Guru group a scam?')">💬 Stock Guru
+                    Scam</button>
+                <button type="button" class="chip-btn"
+                    onclick="sendQuickChip('📱 I installed a fake electricity bill APK file')">📱 Fake APK
+                    Malware</button>
+                <button type="button" class="chip-btn"
+                    onclick="sendQuickChip('💳 Someone sent me a QR code to receive money')">💳 UPI QR Scam</button>
+            </div>
+
+            <form id="aiChatForm" class="ai-chat-footer">
+                <input type="text" id="aiChatInput" class="ai-chat-input" placeholder="Ask Cyber Rakshak AI..." required
+                    autocomplete="off">
+                <button type="button" class="btn btn-outline btn-mic" id="aiMicBtn"
+                    title="Speak via Microphone (Voice Input)">
+                    <i data-lucide="mic"></i>
+                </button>
+                <button type="submit" class="btn btn-primary" id="aiSendBtn" title="Send Message">
+                    <i data-lucide="send"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js?v=15"></script>
+    <script>
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+        }
+    </script>
+
+    <!-- Official Government Redirection & Guidance Modal -->
+    <div class="sos-modal-overlay hidden" id="govPortalModal">
+        <div class="sos-modal-card">
+            <div class="sos-modal-header">
+                <div class="sos-title-group">
+                    <span class="sos-badge-alarm"
+                        style="background: rgba(0, 240, 255, 0.2); border-color: var(--cyber-cyan); color: var(--cyber-cyan);">🏛️
+                        OFFICIAL GOVERNMENT PORTAL</span>
+                    <h3 id="govModalTitle">Launching Government Portal...</h3>
+                </div>
+                <button type="button" class="sos-close-btn" id="closeGovModalBtn"><i data-lucide="x"></i></button>
+            </div>
+            <div class="sos-modal-body" style="padding: 1.5rem;">
+                <div
+                    style="background: rgba(0, 255, 136, 0.1); border: 1px solid #00ff88; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+                    <div style="display:flex; align-items:center; gap:8px; color: #00ff88; font-weight:700;">
+                        <span>✓</span> Legal Complaint Statement &amp; Evidence Checksums Copied!
+                    </div>
+                    <p style="font-size: 0.85rem; color: #d0f7ff; margin-top: 6px; margin-bottom:0;">
+                        Your formal Section 65B FIR complaint statement has been automatically copied to your clipboard.
+                        You can paste it directly (<kbd>Ctrl+V</kbd>) into the incident description box on the
+                        government portal.
+                    </p>
+                </div>
+
+                <div
+                    style="background: rgba(15, 20, 32, 0.8); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; margin-bottom: 1.25rem;">
+                    <h5 style="color: #fff; margin-bottom: 0.5rem; font-size: 0.9rem;">📌 Quick Instructions for <span
+                            id="govModalPortalName" style="color:var(--cyber-cyan);">cybercrime.gov.in</span>:</h5>
+                    <ul
+                        style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; padding-left: 1.2rem; margin: 0;">
+                        <li>Log in using your Indian mobile number via OTP.</li>
+                        <li>Select the category matching your incident (Financial Fraud or Cyber Crime).</li>
+                        <li>Paste your copied statement into the <em>"Incident Details / Description"</em> field.</li>
+                        <li>Upload your screenshots or your downloaded encrypted evidence bundle (<kbd>.vault</kbd>
+                            file).</li>
+                        <li>Submit and save your official <strong>Acknowledgement Number</strong> for police tracking.
+                        </li>
+                    </ul>
+                </div>
+
+                <div style="display: flex; gap: 0.75rem; justify-content: flex-end; align-items: center;">
+                    <button type="button" class="btn btn-outline" id="govModalDismissBtn">Stay on CyberRakshak</button>
+                    <a href="https://cybercrime.gov.in" target="_blank" rel="noopener" class="btn btn-danger"
+                        id="govModalProceedLink">
+                        <i data-lucide="external-link"></i> Open Official Portal Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Case Statement Modal -->
+    <div class="sos-modal-overlay hidden" id="viewCaseModal">
+        <div class="sos-modal-card" style="max-width: 750px;">
+            <div class="sos-modal-header">
+                <div class="sos-title-group">
+                    <span class="badge badge-success" id="viewCaseStatusBadge">CASE RECORD</span>
+                    <h3 id="viewCaseModalTitle">Case Details</h3>
+                </div>
+                <button type="button" class="sos-close-btn" id="closeViewCaseModalBtn"><i data-lucide="x"></i></button>
+            </div>
+            <div class="sos-modal-body" style="padding: 1.5rem;">
+                <div class="complaint-text-box mb-3" id="viewCaseStatementText" style="max-height: 360px;"></div>
+                <div style="display:flex; gap:0.75rem; flex-wrap:wrap; justify-content:flex-end; align-items:center;">
+                    <button type="button" class="btn btn-outline btn-sm" id="copyViewCaseBtn"><i data-lucide="copy"></i>
+                        Copy Statement</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="downloadViewCaseBtn"><i
+                            data-lucide="download"></i> Download .TXT</button>
+                    <button type="button" class="btn btn-danger btn-sm" id="openGovFromCaseBtn"><i
+                            data-lucide="external-link"></i> Submit on cybercrime.gov.in</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

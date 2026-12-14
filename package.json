@@ -1,0 +1,30 @@
+{
+  "name": "cyber-rakshak",
+  "version": "2.0.0",
+  "description": "Cyber Rakshak — Hybrid Node.js + Python cybersecurity platform for Indian citizens",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test:url": "python services/security/security_engine.py \"{\\\"action\\\":\\\"analyze_url\\\",\\\"url\\\":\\\"http://paypal-security-alert.xyz/login\\\"}\"",
+    "build:pdf": "python generate_documentation_pdf.py"
+  },
+  "keywords": [
+    "cybersecurity",
+    "phishing",
+    "india",
+    "rakshak",
+    "hybrid"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@google/genai": "^3.9.0",
+    "axios": "^1.19.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "google-auth-library": "^11.4.0",
+    "mongoose": "^9.9.1"
+  }
+}

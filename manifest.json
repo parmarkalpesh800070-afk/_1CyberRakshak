@@ -1,0 +1,18 @@
+{
+  "name": "CyberRakshak – AI Digital Scam Prevention & Threat Intel",
+  "short_name": "CyberRakshak",
+  "description": "AI Powered Digital Scam Prevention & Cyber Safety Platform",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07090e",
+  "theme_color": "#07090e",
+  "categories": ["security", "utilities"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
